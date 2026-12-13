@@ -1,0 +1,28 @@
+{
+  "main": [
+    { "label": "Home", "url": "/" },
+    {
+      "label": "Blog",
+      "url": "/blog/",
+      "children": [
+        { "label": "Releases", "url": "/blog/category/releases/" },
+        { "label": "Guides", "url": "/blog/category/guides/" }
+      ]
+    },
+    { "label": "Shop", "url": "/shop/" },
+    {
+      "label": "Docs",
+      "url": "/docs/",
+      "children": [
+        { "label": "Getting started", "url": "/docs/getting-started/" },
+        { "label": "Configuration", "url": "/docs/configuration/" }
+      ]
+    },
+    { "label": "Events", "url": "/events/" }
+  ],
+  "footer": [
+    { "label": "About", "url": "/about/", "external": false },
+    { "label": "Imprint", "url": "/imprint/", "external": false },
+    { "label": "Sveltia CMS", "url": "https://sveltiacms.app", "external": true }
+  ]
+}

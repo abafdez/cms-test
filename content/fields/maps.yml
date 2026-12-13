@@ -1,0 +1,9 @@
+point: '{"type":"Point","coordinates":[2.29448,48.85826]}'
+line: '{"type":"LineString","coordinates":[[-3.70379,40.41678],[2.17340,41.38506],[2.35222,48.85661]]}'
+area: '{"type":"Polygon","coordinates":[[[-9.5,36.0],[3.3,36.0],[3.3,43.8],[-9.5,43.8],[-9.5,36.0]]]}'
+first: Ada
+last: Lovelace
+full: Ada LOVELACE
+width: 16
+height: 9
+area_size: 144

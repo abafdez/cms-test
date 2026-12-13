@@ -10,7 +10,9 @@ deployed.
 | ------------------------- | -------------------------------------------------------------------------------------------- |
 | `content/posts/*.md`      | The posts, shared by every kitchen sink: front matter (`title`, `date`, `blocks`) + markdown |
 | `content/uploads/`        | Uploads from the CMS, served by every site at `/uploads`                                     |
+| `content/*` (the rest)    | The showcase content: blog, authors, shop, docs, events, recipes, pages, the field gallery   |
 | `cms/config.yml`          | The Sveltia config every site shares: backend, media, the `posts` collection                 |
+| `cms/showcase.yml`        | The showcase collections: every Sveltia feature ([docs/showcase.md](docs/showcase.md))       |
 | `docs/`                   | Concepts and experiments ([docs/README.md](docs/README.md))                                  |
 | `packages/shared/`        | What the sites share: the look, YouTube links, the YouTube card, the front matter schema     |
 | `sites/sveltekit-mdsvex/` | SvelteKit 3; mdsvex 1 compiles each post into a Svelte component                             |
@@ -20,9 +22,13 @@ deployed.
 Each site serves Sveltia CMS at `/admin/index.html`, the latest release from unpkg with no code of
 ours. Its `admin/` folder has:
 
-- `index.html`, which loads two config files that Sveltia merges;
+- `index.html`, which loads three config files that Sveltia merges;
 - `config.yml`, a symlink to `cms/config.yml`;
+- `showcase.yml`, a symlink to `cms/showcase.yml`;
 - `site.yml`, the site's own title and address.
+
+The sites only render the posts. The showcase collections are there to try in the CMS; what each
+one shows is in [docs/showcase.md](docs/showcase.md).
 
 `uploads` in each site's public folder is a symlink to `content/uploads`.
 

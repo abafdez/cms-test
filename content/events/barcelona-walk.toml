@@ -1,0 +1,13 @@
+title = "Static sites walk, Barcelona"
+kind = "Meetup"
+starts = "2026-10-10T11:00:00+02:00"
+ends = "2026-10-10T14:00:00+02:00"
+online = false
+price = 0
+description = "A walk between two cafés, talking about static sites on the way. Already happened."
+route = '{"type":"LineString","coordinates":[[2.17401,41.40363],[2.16994,41.39504],[2.1734,41.38506]]}'
+
+[venue]
+name = "Café de la Sagrada Família"
+city = "Barcelona"
+location = '{"type":"Point","coordinates":[2.17401,41.40363]}'

@@ -1,0 +1,22 @@
+{
+  "order": 4,
+  "title": "Dot grid notebook",
+  "sku": "NTB-0001",
+  "number": 4,
+  "category": "stationery",
+  "price": 12.5,
+  "sale_price": null,
+  "discount": null,
+  "stock": 0,
+  "featured": false,
+  "images": [
+    "/store/images/notebook.svg"
+  ],
+  "description": "A5, 120 pages of dot grid paper, lies flat. Back in stock soon.",
+  "specs": {
+    "Size": "A5",
+    "Pages": "120",
+    "Paper": "100 g/m²"
+  },
+  "variants": []
+}

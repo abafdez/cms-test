@@ -1,0 +1,1396 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS, the showcase: collections that try to use every feature Sveltia ships, configured
+# only through YAML. Each site's /admin/index.html loads this file (as /admin/showcase.yml, a
+# symlink to here) after cms/config.yml; Sveltia deep-merges them and adds the lists together, so
+# these collections come after Posts. The sites don't read this content yet: only content/posts
+# is rendered. docs/showcase.md lists which feature lives where.
+#
+# YAML anchors (&name, *name, <<: *name) are plain YAML, which Sveltia resolves: they keep the
+# repeated field definitions in one place.
+
+# Three content languages. Only the collections and fields that opt in are translated (`i18n:
+# true` on the collection, then on each field); Posts doesn't. A new entry starts with English and
+# Spanish; French can be switched on per entry.
+i18n:
+  structure: multiple_files
+  locales: [en, es, fr]
+  default_locale: en
+  initial_locales: [en, es]
+
+collections:
+  # ---------------------------------------------------------------------------------------------
+  # Publishing: a multilingual blog, its authors and its categories
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: blog
+    label: Blog
+    label_singular: Blog post
+    description: News, in English, Spanish and French. One Markdown file per language.
+    icon: newspaper
+    folder: content/blog
+    # A subfolder per year, from the date the entry was created.
+    path: '{{year}}/{{slug}}'
+    slug:
+      template: '{{title}}'
+      editable: [create]
+      hint: The file name. It can't be changed once the post is saved.
+    i18n: true # inherits multiple_files: hello.en.md, hello.es.md, hello.fr.md
+    media_folder: /content/uploads/blog
+    public_folder: /uploads/blog
+    summary: "{{title}} · {{date | date('D MMM YYYY')}} · {{locales}}"
+    thumbnail: cover
+    sortable_fields:
+      - { field: date, default_sort: desc }
+      - title
+    view_filters:
+      filters:
+        - { name: published, label: Published, field: draft, ne: true }
+        - { name: drafts, label: Drafts, field: draft, eq: true }
+        - { name: featured, label: Featured, field: featured, eq: true }
+      default: published
+    view_groups:
+      groups:
+        - { name: year, label: Year, field: date, pattern: '^\d{4}' }
+        - { name: category, label: Category, field: category }
+    table_columns:
+      - title
+      - date
+      - category
+      - draft
+      - { field: '{{locales}}', label: Languages }
+    bulk_edit:
+      fields: [category, draft, featured]
+    fields:
+      - name: title
+        label: Title
+        label_localized: { es: Título, fr: Titre }
+        i18n: true
+        maxlength: 90
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: '{{now}}'
+        i18n: duplicate
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        i18n: duplicate
+        hint: Drafts stay out of the site. Untick to publish.
+      - name: featured
+        label: Featured
+        widget: boolean
+        required: false
+        i18n: duplicate
+      - name: authors
+        label: Authors
+        widget: relation
+        collection: authors
+        value_field: '{{slug}}'
+        display_fields: ['{{name}} ({{role}})']
+        search_fields: [name, role]
+        multiple: true
+        min: 1
+        max: 3
+        i18n: duplicate
+      # A relation to a list inside a file: the categories live in one YAML file.
+      - name: category
+        label: Category
+        widget: relation
+        collection: taxonomy
+        file: categories
+        value_field: categories.*.slug
+        display_fields: [categories.*.name]
+        i18n: duplicate
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        hint: Comma-separated, lowercase.
+        i18n: duplicate
+      - name: cover
+        label: Cover image
+        widget: image
+        required: false
+        i18n: duplicate
+      - name: summary
+        label: Summary
+        widget: text
+        maxlength: 200
+        # Required in English only; the other languages may leave it empty.
+        required: [en]
+        i18n: true
+      - name: body
+        label: Body
+        widget: richtext
+        i18n: true
+      - name: updated
+        label: Last updated
+        widget: datetime
+        auto_now: [update]
+        required: false
+        i18n: duplicate
+
+  - name: authors
+    label: Authors
+    label_singular: Author
+    description: People who write the blog. One YAML file each, every language in it.
+    icon: group
+    folder: content/authors
+    format: yml
+    identifier_field: name
+    slug: '{{name}}'
+    # Every language in one file: en: {…}, es: {…}.
+    i18n:
+      structure: single_file
+    media_folder: /content/uploads/authors
+    public_folder: /uploads/authors
+    summary: '{{name}} · {{role | upper}}'
+    thumbnail: avatar
+    sortable_fields: [name, joined]
+    view_filters:
+      - { label: Active, field: active, eq: true }
+      - { label: Former, field: active, eq: false }
+    table_columns: [name, role, email, joined, active]
+    fields:
+      - { name: name, label: Name, unique: true }
+      - name: id
+        label: ID
+        widget: uuid
+        prefix: author-
+        use_b32_encoding: true
+        hint: Generated once; never changes.
+      - { name: avatar, label: Avatar, widget: image, required: false }
+      - name: role
+        label: Role
+        widget: select
+        options:
+          - { label: Maintainer, value: maintainer }
+          - { label: Writer, value: writer }
+          - { label: Translator, value: translator }
+        default: writer
+      - name: email
+        label: Email
+        type: email
+        required: false
+        unique: true
+      - { name: website, label: Website, type: url, required: false }
+      - name: bio
+        label: Bio
+        widget: text
+        i18n: true
+        minlength: 20
+        maxlength: 280
+      - name: links
+        label: Links
+        label_singular: Link
+        widget: list
+        required: false
+        collapsed: auto
+        summary: '{{fields.platform}}: {{fields.url}}'
+        fields:
+          - name: platform
+            label: Platform
+            widget: select
+            options: [GitHub, Mastodon, Bluesky, LinkedIn, Other]
+          - { name: url, label: URL, type: url }
+      - name: languages
+        label: Writes in
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: English, value: en }
+          - { label: Spanish, value: es }
+          - { label: French, value: fr }
+          - { label: Japanese, value: ja }
+        dropdown_threshold: 3
+      - { name: accent, label: Accent colour, widget: color, allowInput: true, required: false }
+      - { name: joined, label: Joined, widget: datetime, type: date, format: YYYY-MM-DD }
+      - name: active
+        label: Status
+        widget: boolean
+        default: true
+        before_input: Former
+        after_input: Active
+
+  # A file collection: one file per item, each with its own fields.
+  - name: taxonomy
+    label: Taxonomy
+    description: Categories and tags shared by the blog.
+    icon: sell
+    files:
+      - name: categories
+        label: Blog categories
+        icon: category
+        file: content/taxonomy/categories.yml
+        fields:
+          - name: categories
+            label: Categories
+            label_singular: Category
+            widget: list
+            collapsed: true
+            summary: '{{fields.name}} ({{fields.slug}})'
+            fields:
+              - { name: name, label: Name }
+              - name: slug
+                label: Slug
+                pattern: ['^[a-z0-9-]+$', 'Lowercase letters, digits and hyphens only']
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: color, label: Colour, widget: color, required: false }
+
+  # ---------------------------------------------------------------------------------------------
+  # Store: products in JSON, categories in a single file, orders with computed totals
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: products
+    label: Products
+    label_singular: Product
+    description: The shop's catalogue, one JSON file per product. Drag to reorder.
+    icon: storefront
+    folder: content/store/products
+    format: json
+    media_folder: /content/store/images
+    public_folder: /store/images
+    # Drag-and-drop order, saved as a number in each file.
+    reorder: { key: order }
+    summary: '{{title}} · {{sku}}'
+    thumbnail: images
+    sortable_fields: [title, price, stock]
+    view_filters:
+      - { label: In stock, field: stock, gt: 0 }
+      - { label: Out of stock, field: stock, eq: 0 }
+      - { label: On sale, field: sale_price, empty: false }
+    view_groups:
+      - { label: Category, field: category }
+    table_columns: [title, sku, price, sale_price, stock, category, featured]
+    bulk_edit:
+      fields: [price, sale_price, stock, featured]
+    fields: &product_fields
+      - { name: title, label: Title }
+      - name: sku
+        label: SKU
+        pattern:
+          ['^[A-Z]{3}-\d{4}$', 'Three capital letters, a hyphen and four digits, like MUG-0001']
+        unique: true
+      - name: number
+        label: Product number
+        widget: number
+        auto_increment: true
+      - name: category
+        label: Category
+        widget: relation
+        collection: product_categories
+        # The categories are stored in one file, so the relation stores a field, not a slug.
+        value_field: slug
+        display_fields: [name]
+      - name: price
+        label: Price
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+        before_input: €
+      - name: sale_price
+        label: Sale price
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+        before_input: €
+        required: false
+        hint: Leave empty when the product isn't on sale.
+      # Saved, never shown: the discount, worked out from the two prices.
+      - name: discount
+        label: Discount (%)
+        widget: compute
+        value_type: int
+        value: 'round((1 - {{fields.sale_price}} / {{fields.price}}) * 100)'
+      - { name: stock, label: Stock, widget: number, min: 0, default: 0, after_input: units }
+      - { name: featured, label: Featured, widget: boolean, required: false }
+      - name: images
+        label: Images
+        widget: image
+        multiple: true
+        min: 1
+        max: 4
+      - name: description
+        label: Description
+        widget: richtext
+        minimal: true
+        buttons: [bold, italic, link, bulleted-list]
+        editor_components: []
+      - name: specs
+        label: Specifications
+        label_singular: Specification
+        widget: keyvalue
+        key_label: Property
+        value_label: Value
+        required: false
+      - name: variants
+        label: Variants
+        label_singular: Variant
+        widget: list
+        required: false
+        collapsed: auto
+        minimize_collapsed: auto
+        summary: '{{fields.name}} · {{fields.stock}} left'
+        fields:
+          - { name: name, label: Name }
+          - { name: color, label: Colour, widget: color, required: false }
+          - name: sku
+            label: SKU
+            pattern:
+              ['^[A-Z]{3}-\d{4}-[A-Z0-9]+$', 'The product SKU plus a suffix, like MUG-0001-BLK']
+          - { name: stock, label: Stock, widget: number, min: 0, default: 0 }
+
+  # The same folder again, filtered and read-only: a view, not a second copy. It reuses the
+  # product fields through the YAML anchor above.
+  - name: featured_products
+    label: Featured products
+    label_singular: Featured product
+    description: Read-only view of the products marked Featured.
+    icon: star
+    folder: content/store/products
+    format: json
+    filter: { field: featured, value: true }
+    readonly: true
+    summary: '{{title}} · €{{price}}'
+    fields: *product_fields
+
+  # Every entry in one JSON array, in the order the editor drags them into.
+  - name: product_categories
+    label: Product categories
+    label_singular: Product category
+    description: Kept in a single JSON file; the order there is the order on the site.
+    icon: category
+    file: content/store/categories.json
+    identifier_field: name
+    summary: '{{name}}'
+    fields:
+      - { name: name, label: Name }
+      - name: slug
+        label: Slug
+        pattern: ['^[a-z0-9-]+$', 'Lowercase letters, digits and hyphens only']
+        unique: true
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: icon, label: Material Symbols icon, required: false, hint: 'Like `coffee`.' }
+
+  - name: orders
+    label: Orders
+    label_singular: Order
+    description: Numbered automatically. Totals are worked out on save.
+    icon: receipt_long
+    folder: content/store/orders
+    format: yml
+    # 1.yml, 2.yml, 3.yml…
+    slug: { auto_increment: true }
+    delete: false
+    duplicate: false
+    summary: '#{{slug}} · {{customer.name}} · {{status | upper}} · €{{total}}'
+    sortable_fields:
+      - { field: placed, default_sort: desc }
+      - total
+    view_groups:
+      groups:
+        - { name: status, label: Status, field: status }
+      default: status
+    view_filters:
+      - { label: Open, field: status, in: [pending, paid] }
+      - { label: Closed, field: status, in: [shipped, cancelled] }
+    table_columns:
+      - { field: slug, label: '#' }
+      - customer.name
+      - status
+      - total
+      - placed
+    editor: { preview: false }
+    fields:
+      - name: placed
+        label: Placed
+        widget: datetime
+        auto_now: [create]
+      - name: status
+        label: Status
+        widget: select
+        options:
+          - { label: Pending, value: pending }
+          - { label: Paid, value: paid }
+          - { label: Shipped, value: shipped }
+          - { label: Cancelled, value: cancelled }
+        default: pending
+      - name: customer
+        label: Customer
+        widget: object
+        summary: '{{fields.name}} <{{fields.email}}>'
+        fields:
+          - { name: name, label: Name }
+          - { name: email, label: Email, type: email }
+          - { name: address, label: Address, widget: text }
+      - name: lines
+        label: Lines
+        label_singular: Line
+        widget: list
+        min: 1
+        summary: '{{fields.quantity}} × {{fields.product}} = €{{fields.amount}}'
+        fields:
+          - name: product
+            label: Product
+            widget: relation
+            collection: products
+            value_field: sku
+            display_fields: ['{{title}} ({{sku}})']
+            search_fields: [title, sku]
+          - { name: quantity, label: Quantity, widget: number, min: 1, default: 1 }
+          - name: price
+            label: Unit price
+            widget: number
+            value_type: float
+            min: 0
+            step: 0.01
+          # `*` is this line.
+          - name: amount
+            label: Amount
+            widget: compute
+            value_type: float
+            value: '{{fields.lines.*.price}} * {{fields.lines.*.quantity}}'
+      - name: shipping
+        label: Shipping
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+        default: 4.9
+      # The last `*` in an aggregate stands for every line.
+      - name: items
+        label: Items
+        widget: compute
+        value_type: int
+        value: 'sum({{fields.lines.*.quantity}})'
+      - name: total
+        label: Total
+        widget: compute
+        value_type: float
+        value: 'round((sum({{fields.lines.*.amount}}) + {{fields.shipping}}) * 100) / 100'
+      - { name: notes, label: Notes, widget: text, required: false }
+
+  # ---------------------------------------------------------------------------------------------
+  # Documentation: nested pages, a changelog in TOML front matter, an FAQ in one JSON file
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: docs
+    label: Docs
+    label_singular: Page
+    description: Pages in a folder tree, each one an index.md in its own folder.
+    icon: menu_book
+    folder: content/docs
+    nested:
+      depth: 3
+      summary: '{{title}}'
+    # The path editor: an entry's folder can be renamed or moved in the tree.
+    meta:
+      path:
+        index_file: index
+    summary: '{{title}} · {{description | truncate(50)}}'
+    sortable_fields:
+      - { field: weight, default_sort: asc }
+      - title
+    view_filters:
+      - { label: Needs review, field: reviewed, eq: false }
+    fields:
+      - { name: title, label: Title }
+      - { name: description, label: Description, widget: text, maxlength: 160 }
+      - name: sidebar_label
+        label: Sidebar label
+        required: false
+        hint: Shorter than the title, if it needs to be.
+      - name: weight
+        label: Order in the sidebar
+        widget: number
+        default: 10
+        step: 10
+        hint: Lower first.
+      - { name: toc, label: Table of contents, widget: boolean, default: true }
+      - { name: reviewed, label: Reviewed, widget: boolean, default: false }
+      - name: source
+        label: Source
+        type: url
+        required: false
+        hint: The page on sveltiacms.app this one summarises.
+      - name: body
+        label: Body
+        widget: richtext
+        editor_components: [code-block, image, table, hr]
+        buttons:
+          - bold
+          - italic
+          - strikethrough
+          - code
+          - link
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+          - task-list
+      - name: last_modified
+        label: Last modified
+        widget: datetime
+        auto_now: true
+        required: false
+
+  - name: releases
+    label: Releases
+    label_singular: Release
+    description: The changelog. TOML front matter between +++ lines.
+    icon: new_releases
+    folder: content/releases
+    format: toml-frontmatter
+    frontmatter_delimiter: '+++'
+    extension: md
+    identifier_field: version
+    slug: 'v{{version}}'
+    summary: "v{{version}} · {{date | date('D MMM YYYY')}} · {{kind}}"
+    sortable_fields:
+      - { field: date, default_sort: desc }
+      - version
+    view_groups:
+      - { label: Minor version, field: version, pattern: '^\d+\.\d+' }
+      - { label: Kind, field: kind }
+    fields:
+      - name: version
+        label: Version
+        pattern: ['^\d+\.\d+\.\d+$', 'A semantic version, like 5.7.5']
+        unique: true
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - name: kind
+        label: Kind
+        widget: select
+        options: [major, minor, patch]
+        default: patch
+      - { name: link, label: Release notes, type: url }
+      - name: highlights
+        label: Highlights
+        label_singular: Highlight
+        widget: list
+        required: false
+        field: { name: highlight, label: Highlight, widget: string }
+      # `markdown` is the older name of `richtext`; both work.
+      - { name: body, label: Notes, widget: markdown, required: false }
+
+  - name: faq
+    label: FAQ
+    label_singular: Question
+    description: Every question in one JSON file, with all languages in each item.
+    icon: help
+    file: content/faq.json
+    i18n: true # single_file: each item holds { en: {…}, es: {…} }
+    identifier_field: question
+    summary: '{{question}} · {{topic}}'
+    view_groups:
+      - { label: Topic, field: topic }
+    fields:
+      - { name: question, label: Question, i18n: true }
+      - name: answer
+        label: Answer
+        widget: richtext
+        i18n: true
+        minimal: true
+        multiline: false
+        buttons: [bold, italic, code, link]
+      - name: topic
+        label: Topic
+        widget: select
+        options: [General, Setup, Content, Migration]
+        i18n: duplicate
+
+  # ---------------------------------------------------------------------------------------------
+  # Everything else: events in TOML, recipes as page bundles, pages built from sections
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: events
+    label: Events
+    label_singular: Event
+    description: Meetups and talks, one TOML file each, with a map. Fictional.
+    icon: event
+    folder: content/events
+    format: toml
+    # The section's own page, _index.toml, listed with the events but with its own fields.
+    index_file:
+      name: _index
+      label: Events page
+      icon: home
+      fields:
+        - { name: title, label: Title }
+        - { name: intro, label: Introduction, widget: text }
+    summary: "{{title}} · {{starts | date('D MMM YYYY, HH:mm')}} · {{venue.city | default('online')}}"
+    sortable_fields:
+      - { field: starts, default_sort: asc }
+      - title
+    # The comparisons are worked out when the list is shown, so they keep working.
+    view_filters:
+      filters:
+        - { name: upcoming, label: Upcoming, field: starts, gte: '{{now}}' }
+        - { name: past, label: Past, field: starts, lt: '{{now}}' }
+        - { name: online, label: Online, field: online, eq: true }
+      default: upcoming
+    view_groups:
+      - { label: Year, field: starts, pattern: '^\d{4}' }
+      - { label: Kind, field: kind }
+    fields:
+      - { name: title, label: Title }
+      - name: kind
+        label: Kind
+        widget: select
+        options: [Meetup, Talk, Workshop]
+      # Typed in Madrid time; stored with its offset, like 2027-01-21T18:30:00+01:00.
+      - name: starts
+        label: Starts
+        widget: datetime
+        input_timezone: Europe/Madrid
+        step: 900
+      - name: ends
+        label: Ends
+        widget: datetime
+        input_timezone: Europe/Madrid
+        step: 900
+        required: false
+      - name: online
+        label: Online
+        widget: boolean
+        default: false
+      - name: venue
+        label: Venue
+        widget: object
+        required: false
+        collapsed: auto
+        summary: '{{fields.name}}, {{fields.city}}'
+        fields:
+          - { name: name, label: Name }
+          - { name: city, label: City }
+          - name: location
+            label: Location
+            widget: map
+            decimals: 5
+            center: [-3.70379, 40.41678]
+            zoom: 5
+      - name: route
+        label: Walking route
+        widget: map
+        type: LineString
+        required: false
+        hint: For a walk between venues; draw it on the map.
+      - { name: url, label: Sign-up page, type: url, required: false }
+      - name: price
+        label: Price
+        widget: number
+        value_type: float
+        min: 0
+        default: 0
+        after_input: € (0 is free)
+      - { name: capacity, label: Capacity, widget: number, min: 1, required: false }
+      - { name: description, label: Description, widget: text }
+
+  - name: recipes
+    label: Recipes
+    label_singular: Recipe
+    description: Page bundles, each image next to its recipe. Up to 12.
+    icon: restaurant
+    folder: content/recipes
+    path: '{{slug}}/index'
+    # Empty paths mean "next to the entry": content/recipes/gazpacho/gazpacho.svg.
+    media_folder: ''
+    public_folder: ''
+    limit: 12
+    summary: '{{title}} · {{total}} min · {{difficulty}}'
+    thumbnail: image
+    sortable_fields: [title, total, difficulty]
+    view_filters:
+      - { label: Vegetarian, field: diet, pattern: vegetarian }
+      - { label: Vegan, field: diet, pattern: vegan }
+      - { label: Under 30 minutes, field: total, lt: 30 }
+    view_groups:
+      - { label: Difficulty, field: difficulty }
+    fields:
+      - { name: title, label: Title }
+      - name: image
+        label: Photo
+        widget: image
+        # Uploads become WebP, at most 1600 pixels wide.
+        media_libraries:
+          all:
+            transformations:
+              raster_image: { format: webp, quality: 80, width: 1600 }
+      - { name: summary, label: Summary, widget: text, maxlength: 160 }
+      - name: prep
+        label: Preparation
+        widget: number
+        min: 0
+        step: 5
+        after_input: min
+      - name: cook
+        label: Cooking
+        widget: number
+        min: 0
+        step: 5
+        after_input: min
+      - name: total
+        label: Total time
+        widget: compute
+        value_type: int
+        value: '{{fields.prep}} + {{fields.cook}}'
+      - { name: servings, label: Servings, widget: number, min: 1, max: 12, default: 4 }
+      - name: difficulty
+        label: Difficulty
+        widget: select
+        options: [easy, medium, hard]
+        default: easy
+      - name: diet
+        label: Diet
+        widget: select
+        multiple: true
+        required: false
+        options: [vegetarian, vegan, gluten-free, dairy-free]
+      - name: ingredients
+        label: Ingredients
+        label_singular: Ingredient
+        widget: list
+        allow_duplicate: false
+        summary: '{{fields.amount}} {{fields.item}}'
+        fields:
+          - { name: amount, label: Amount, required: false }
+          - { name: item, label: Ingredient }
+      # A list of one field: saved as a list of strings.
+      - name: steps
+        label: Steps
+        label_singular: Step
+        widget: list
+        field: { name: step, label: Step, widget: text }
+      - name: nutrition
+        label: Nutrition per serving
+        widget: object
+        required: false
+        collapsed: true
+        summary: '{{fields.kcal}} kcal'
+        fields:
+          - { name: kcal, label: Energy, widget: number, after_input: kcal }
+          - { name: protein, label: Protein, widget: number, value_type: float, after_input: g }
+          - { name: carbs, label: Carbohydrates, widget: number, value_type: float, after_input: g }
+          - { name: fat, label: Fat, widget: number, value_type: float, after_input: g }
+      - { name: body, label: Notes, widget: richtext, required: false }
+
+  # A file collection whose files are translated, one folder per language: the {{locale}} in
+  # each path says where.
+  - name: pages
+    label: Pages
+    description: The site's own pages. Home is built from sections.
+    icon: web
+    i18n: true
+    files:
+      - name: home
+        label: Home
+        icon: home
+        file: content/pages/{{locale}}/home.md
+        i18n: true
+        fields:
+          - { name: title, label: Title, i18n: true }
+          - name: hero
+            label: Hero
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Heading, i18n: true }
+              - { name: text, label: Text, widget: text, i18n: true }
+              - { name: image, label: Image, widget: image, required: false, i18n: duplicate }
+          # A page builder: each section is one of these types, in any order.
+          - name: sections
+            label: Sections
+            label_singular: Section
+            widget: list
+            i18n: true
+            collapsed: true
+            types:
+              - name: features
+                label: Features
+                description: A grid of short points with icons.
+                summary: 'Features: {{fields.heading}}'
+                fields:
+                  - { name: heading, label: Heading }
+                  - name: items
+                    label: Items
+                    label_singular: Item
+                    widget: list
+                    max: 6
+                    summary: '{{fields.title}}'
+                    fields:
+                      - { name: icon, label: Icon, hint: 'A Material Symbols name, like `bolt`.' }
+                      - { name: title, label: Title }
+                      - { name: text, label: Text, widget: text }
+              - name: quote
+                label: Quote
+                description: A testimonial.
+                summary: 'Quote: {{fields.author}}'
+                fields:
+                  - { name: text, label: Quote, widget: text }
+                  - { name: author, label: Who said it }
+              - name: cta
+                label: Call to action
+                description: A heading and a button.
+                summary: 'Call to action: {{fields.label}}'
+                fields:
+                  - { name: heading, label: Heading }
+                  - { name: label, label: Button label }
+                  - { name: url, label: Link }
+                  - name: style
+                    label: Style
+                    widget: select
+                    options: [primary, secondary]
+                    default: primary
+              - name: latest
+                label: Latest posts
+                description: The newest blog posts, filled in by the site.
+                summary: 'Latest posts ({{fields.count}})'
+                fields:
+                  - { name: count, label: How many, widget: number, min: 1, max: 6, default: 3 }
+      - name: about
+        label: About
+        icon: info
+        file: content/pages/{{locale}}/about.md
+        i18n: true
+        fields:
+          - { name: title, label: Title, i18n: true }
+          - { name: body, label: Body, widget: richtext, i18n: true }
+      - name: contact
+        label: Contact
+        icon: mail
+        file: content/pages/contact.yml
+        editor: { preview: false }
+        fields:
+          - { name: email, label: Email, type: email }
+          - { name: phone, label: Phone, required: false }
+          - { name: address, label: Address, widget: text }
+          - name: location
+            label: On the map
+            widget: map
+            zoom: 14
+            center: [-3.70379, 40.41678]
+          - name: hours
+            label: Opening hours
+            label_singular: Day
+            widget: list
+            summary: '{{fields.day}}: {{fields.opens}}–{{fields.closes}}'
+            fields:
+              - name: day
+                label: Day
+                widget: select
+                options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+              - { name: opens, label: Opens, widget: datetime, type: time }
+              - { name: closes, label: Closes, widget: datetime, type: time }
+      - name: imprint
+        label: Imprint (read-only)
+        icon: gavel
+        file: content/pages/imprint.md
+        readonly: true
+        fields:
+          - { name: title, label: Title }
+          - { name: body, label: Body, widget: richtext }
+
+  # ---------------------------------------------------------------------------------------------
+  # The field gallery: every field type and its options, one file per group
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: fields
+    label: Field gallery
+    description: Every field type, with its options. Each hint says what to try.
+    icon: widgets
+    files:
+      - name: text
+        label: Text
+        icon: text_fields
+        file: content/fields/text.yml
+        fields:
+          - name: plain
+            label: String
+            hint: The default field type, a single line.
+            label_localized: { es: Cadena }
+            hint_localized: { es: 'El tipo de campo por defecto, una sola línea.' }
+          - name: counted
+            label: String with a length limit
+            minlength: 5
+            maxlength: 40
+            hint: Between 5 and 40 characters; the counter shows how many are left.
+          - name: patterned
+            label: String with a pattern
+            pattern: ['^#[a-z0-9-]+$', 'A hashtag, like #sveltia']
+            required: false
+          - name: url
+            label: URL
+            type: url
+            required: false
+          - name: email
+            label: Email
+            type: email
+            required: false
+          - name: handle
+            label: Prefix and suffix
+            prefix: '@'
+            suffix: '@mastodon.social'
+            required: false
+            hint: Type a user name; the prefix and suffix are saved around it.
+          - name: comment_demo
+            label: Field with a YAML comment
+            comment: Written above this field in the file, for developers. Not shown in the editor.
+            required: false
+          - name: readonly
+            label: Read-only
+            default: You can't change this.
+            readonly: true
+          - name: paragraph
+            label: Text
+            widget: text
+            hint: Several lines, no formatting.
+          - name: secret
+            label: Hidden
+            widget: hidden
+            default: 'created by {{author-login}} on {{datetime}}'
+          - name: id
+            label: UUID
+            widget: uuid
+          - name: short_id
+            label: UUID, Base32, with a prefix
+            widget: uuid
+            prefix: 'item_'
+            use_b32_encoding: true
+
+      - name: numbers
+        label: Numbers, dates and colours
+        icon: pin
+        file: content/fields/numbers.yml
+        fields:
+          - { name: integer, label: Integer, widget: number, min: 0, max: 100 }
+          - name: decimal
+            label: Decimal, in steps of 0.25
+            widget: number
+            value_type: float
+            step: 0.25
+          - name: as_string
+            label: Integer saved as a string
+            widget: number
+            value_type: int/string
+          - name: no_stepper
+            label: Number without stepping
+            widget: number
+            step: -1
+            hint: No buttons and no arrow keys, for a number like an ID.
+            required: false
+          - name: switch
+            label: Boolean
+            widget: boolean
+            before_input: Off
+            after_input: On
+          - { name: datetime, label: Date and time, widget: datetime }
+          - name: date
+            label: Date only, from 2026
+            widget: datetime
+            type: date
+            min: '2026-01-01'
+          - name: weekly
+            label: Date, weekly steps from a Monday
+            widget: datetime
+            type: date
+            min: '2026-01-05'
+            step: 7
+            required: false
+          - name: time
+            label: Time only, every 5 minutes
+            widget: datetime
+            type: time
+            step: 300
+          - name: spanish
+            label: Custom format, in Spanish
+            widget: datetime
+            type: date
+            format: D [de] MMMM [de] YYYY
+            localize_format: es
+          - name: utc
+            label: Typed in UTC
+            widget: datetime
+            input_timezone: utc
+          - name: tokyo
+            label: Typed in Tokyo time, saved in UTC
+            widget: datetime
+            input_timezone: Asia/Tokyo
+            output_utc: true
+          - { name: color, label: Colour, widget: color }
+          - name: color_alpha
+            label: Colour with transparency and a text box
+            widget: color
+            enableAlpha: true
+            allowInput: true
+
+      - name: choices
+        label: Choices and relations
+        icon: checklist
+        file: content/fields/choices.yml
+        fields:
+          - name: few
+            label: Select, few options (radio buttons)
+            widget: select
+            options: [small, medium, large]
+          - name: many
+            label: Select, many options (a dropdown)
+            widget: select
+            options: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+          - name: labelled
+            label: Select, with labels and number values
+            widget: select
+            options:
+              - { label: One star, value: 1 }
+              - { label: Two stars, value: 2 }
+              - { label: Three stars, value: 3 }
+          - name: several
+            label: Select several, 1 to 2
+            widget: select
+            multiple: true
+            min: 1
+            max: 2
+            options: [red, green, blue]
+          - name: author
+            label: Relation to an entry
+            widget: relation
+            collection: authors
+            display_fields: [name]
+          - name: products
+            label: Relation, filtered and sorted
+            widget: relation
+            collection: products
+            value_field: sku
+            display_fields: ['{{title}} · €{{price}}']
+            filters:
+              - { field: stock, values: [0], exclude: true }
+            sort_by: { field: price, direction: descending }
+            multiple: true
+            required: false
+            hint: Only products in stock, dearest first.
+          - name: menu_link
+            label: Relation to a singleton's list
+            widget: relation
+            collection: _singletons
+            file: navigation
+            value_field: main.*.url
+            display_fields: [main.*.label]
+            required: false
+          - name: pairs
+            label: Key-value pairs
+            widget: keyvalue
+            key_label: Name
+            value_label: Value
+            label_singular: Pair
+            max: 5
+
+      - name: media
+        label: Files and images
+        icon: perm_media
+        file: content/fields/media.yml
+        fields:
+          - { name: image, label: Image, widget: image }
+          - name: gallery
+            label: Images, 2 to 4
+            widget: image
+            multiple: true
+            min: 2
+            max: 4
+          - name: pdf
+            label: File, PDF only, no URL
+            widget: file
+            accept: application/pdf
+            choose_url: false
+            required: false
+          - name: folder
+            label: A folder, not a file
+            widget: file
+            select_folder: true
+            required: false
+          - name: field_folder
+            label: Image in its own folder
+            widget: image
+            media_folder: /content/uploads/fields
+            public_folder: /uploads/fields
+            required: false
+            hint: Uploads go to `content/uploads/fields`.
+          - name: webp
+            label: Image, converted to WebP and SVG optimised
+            widget: image
+            required: false
+            media_libraries:
+              all:
+                max_file_size: 2000000
+                slugify_filename: true
+                transformations:
+                  raster_image: { format: webp, quality: 75, width: 1200, height: 1200 }
+                  svg: { optimize: true }
+
+      - name: structures
+        label: Objects and lists
+        icon: account_tree
+        file: content/fields/structures.yml
+        fields:
+          - name: object
+            label: Object
+            widget: object
+            collapsed: auto
+            summary: '{{fields.name}}, {{fields.age}}'
+            fields:
+              - { name: name, label: Name }
+              - { name: age, label: Age, widget: number }
+          - name: shape
+            label: Object with types
+            widget: object
+            typeKey: kind
+            types:
+              - name: circle
+                label: Circle
+                fields: [{ name: radius, label: Radius, widget: number }]
+              - name: rectangle
+                label: Rectangle
+                fields:
+                  - { name: width, label: Width, widget: number }
+                  - { name: height, label: Height, widget: number }
+          - { name: words, label: Simple list, widget: list }
+          - name: scores
+            label: List of one field (numbers)
+            widget: list
+            field: { name: score, label: Score, widget: number }
+          - name: people
+            label: List of objects, new items on top
+            label_singular: Person
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: '{{fields.name}} ({{fields.role}})'
+            fields:
+              - { name: name, label: Name }
+              - { name: role, label: Role }
+          - name: fixed
+            label: Fixed list (no adding, removing or reordering)
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            fields:
+              - { name: label, label: Label, readonly: true }
+              - { name: value, label: Value }
+          - name: blocks
+            label: List with types
+            label_singular: Block
+            widget: list
+            types:
+              - name: heading
+                label: Heading
+                summary: '{{fields.text}}'
+                fields: [{ name: text, label: Text }]
+              - name: paragraph
+                label: Paragraph
+                summary: '{{fields.text | truncate(40)}}'
+                fields: [{ name: text, label: Text, widget: text }]
+              - name: divider
+                label: Divider
+                description: No fields; only the type is saved.
+          - name: crew
+            label: Keyed list (saved as a map)
+            label_singular: Member
+            widget: list
+            map_key_field: id
+            summary: '{{fields.id}}: {{fields.name}}'
+            fields:
+              - { name: id, label: Key, pattern: ['^[a-z]+$', 'Lowercase letters only'] }
+              - { name: name, label: Name }
+
+      - name: rich
+        label: Rich text and code
+        icon: format_paragraph
+        file: content/fields/rich.md
+        fields:
+          - name: title
+            label: Rich text in one line
+            widget: richtext
+            multiline: false
+            buttons: [bold, italic, code, link]
+          - name: minimal
+            label: Minimal rich text
+            widget: richtext
+            minimal: true
+            buttons: [bold, italic, link]
+            editor_components: []
+          - name: html
+            label: Rich text saved as HTML
+            widget: richtext
+            format: html
+            buttons: [bold, italic, underline, link, align, bulleted-list]
+          - name: raw_first
+            label: Opens in Markdown source
+            widget: richtext
+            modes: [raw, rich_text]
+            required: false
+          - name: snippet
+            label: Code, saved with its language
+            widget: code
+            default_language: js
+          - name: css
+            label: Code, CSS only, saved as text
+            widget: code
+            default_language: css
+            allow_language_selection: false
+            output_code_only: true
+          - name: body
+            label: Body, with tables and rules
+            widget: richtext
+            editor_components: [code-block, image, table, hr]
+            buttons:
+              - bold
+              - italic
+              - strikethrough
+              - code
+              - link
+              - heading-two
+              - heading-three
+              - quote
+              - bulleted-list
+              - numbered-list
+              - task-list
+
+      - name: maps
+        label: Maps and computed values
+        icon: map
+        file: content/fields/maps.yml
+        fields:
+          - { name: point, label: Point, widget: map, center: [2.3522, 48.8566], zoom: 11 }
+          - { name: line, label: Line, widget: map, type: LineString, zoom: 3 }
+          - { name: area, label: Area, widget: map, type: Polygon, zoom: 3 }
+          - { name: first, label: First name }
+          - { name: last, label: Last name }
+          - name: full
+            label: Full name (computed, hidden)
+            widget: compute
+            value: '{{fields.first}} {{fields.last | upper}}'
+          - { name: width, label: Width, widget: number }
+          - { name: height, label: Height, widget: number }
+          - name: area_size
+            label: Area (computed)
+            widget: compute
+            value_type: int
+            value: '{{fields.width}} * {{fields.height}}'
+
+# Files that aren't part of any collection: listed on their own in the sidebar.
+singletons:
+  - name: settings
+    label: Site settings
+    icon: settings
+    file: content/settings/site.yml
+    fields:
+      - { name: title, label: Site title }
+      - { name: tagline, label: Tagline, required: false }
+      - { name: logo, label: Logo, widget: image, required: false }
+      - name: theme
+        label: Theme
+        widget: object
+        fields:
+          - { name: primary, label: Primary colour, widget: color }
+          - { name: accent, label: Accent colour, widget: color }
+          - name: mode
+            label: Colour scheme
+            widget: select
+            options: [light, dark, auto]
+            default: auto
+      - name: social
+        label: Social accounts
+        label_singular: Account
+        widget: keyvalue
+        key_label: Network
+        value_label: URL
+        required: false
+      - name: maintenance
+        label: Maintenance mode
+        widget: boolean
+        default: false
+        hint: Shows a notice on every page.
+      - name: head
+        label: Extra HTML in <head>
+        widget: code
+        default_language: html
+        output_code_only: true
+        required: false
+
+  - name: navigation
+    label: Navigation
+    icon: menu
+    file: content/settings/navigation.json
+    fields:
+      - name: main
+        label: Main menu
+        label_singular: Link
+        widget: list
+        summary: '{{fields.label}} → {{fields.url}}'
+        fields:
+          - { name: label, label: Label }
+          - { name: url, label: URL }
+          - name: children
+            label: Submenu
+            label_singular: Link
+            widget: list
+            required: false
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: Label }
+              - { name: url, label: URL }
+      - name: footer
+        label: Footer links
+        label_singular: Link
+        widget: list
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: Label }
+          - { name: url, label: URL }
+          - { name: external, label: Opens in a new tab, widget: boolean, required: false }
+
+  - divider: true
+
+  # The site's interface strings, one JSON file per language. The keys are kept the same in every
+  # language and edited in English only; the values are translated.
+  # The `language` field is a workaround: Sveltia 5.7.5 doesn't count `i18n: duplicate_keys` as
+  # translatable, and rejects a file whose only field uses it. With it, the strings could be saved
+  # at the top level of the file (`root: true`), which needs the field to be the only one.
+  - name: strings
+    label: Interface strings
+    icon: translate
+    file: content/i18n/{{locale}}.json
+    i18n: true
+    fields:
+      - { name: language, label: Language name, hint: In the language itself., i18n: true }
+      - name: strings
+        label: Strings
+        widget: keyvalue
+        i18n: duplicate_keys
+        key_label: Key
+        value_label: Text
+
+# Folders of files, browsed in the Asset Library on their own.
+asset_collections:
+  - name: brand
+    label: Brand assets
+    icon: palette
+    media_folder: content/brand
+    public_folder: /brand
+  - name: product_images
+    label: Product images
+    icon: photo_library
+    media_folder: content/store/images
+    public_folder: /store/images

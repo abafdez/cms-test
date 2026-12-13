@@ -1,0 +1,9 @@
+title = "Content modelling workshop"
+kind = "Workshop"
+starts = "2027-03-04T10:00:00+01:00"
+ends = "2027-03-04T13:00:00+01:00"
+online = true
+url = "https://example.com/events/workshop"
+price = 25
+capacity = 20
+description = "Three hours on collections, relations and the list field: bring a site, leave with a configuration."

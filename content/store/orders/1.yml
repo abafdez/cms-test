@@ -1,0 +1,21 @@
+placed: 2026-11-28T10:42:07
+status: shipped
+customer:
+  name: Ana Ruiz
+  email: ana@example.com
+  address: |-
+    Calle Mayor 1
+    28013 Madrid
+lines:
+  - product: MUG-0001
+    quantity: 2
+    price: 11.9
+    amount: 23.8
+  - product: STK-0001
+    quantity: 1
+    price: 4
+    amount: 4
+shipping: 4.9
+items: 3
+total: 32.7
+notes: Gift wrap, please.

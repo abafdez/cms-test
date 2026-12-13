@@ -1,0 +1,17 @@
+placed: 2026-12-06T18:05:51
+status: paid
+customer:
+  name: Tom Weber
+  email: tom@example.com
+  address: |-
+    Hauptstraße 5
+    10115 Berlin
+lines:
+  - product: TEE-0001
+    quantity: 1
+    price: 24
+    amount: 24
+shipping: 4.9
+items: 1
+total: 28.9
+notes: ''

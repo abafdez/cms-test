@@ -1,0 +1,14 @@
+title = "Sveltia CMS meetup, Madrid"
+kind = "Meetup"
+starts = "2027-01-21T18:30:00+01:00"
+ends = "2027-01-21T21:00:00+01:00"
+online = false
+url = "https://example.com/events/madrid"
+price = 0
+capacity = 40
+description = "An evening of short talks: moving a Hugo site off Decap CMS, translations side by side, and questions."
+
+[venue]
+name = "Biblioteca del barrio"
+city = "Madrid"
+location = '{"type":"Point","coordinates":[-3.70379,40.41678]}'

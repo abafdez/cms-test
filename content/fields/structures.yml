@@ -1,0 +1,36 @@
+object:
+  name: Ada
+  age: 36
+shape:
+  kind: rectangle
+  width: 16
+  height: 9
+words:
+  - kitchen
+  - sink
+  - showcase
+scores:
+  - 7
+  - 9
+  - 10
+people:
+  - name: Mara Okafor
+    role: maintainer
+  - name: Leo Brandt
+    role: writer
+fixed:
+  - label: Width
+    value: '1200'
+  - label: Height
+    value: '675'
+blocks:
+  - type: heading
+    text: A heading block
+  - type: paragraph
+    text: A paragraph block, then a divider, which has no fields.
+  - type: divider
+crew:
+  ada:
+    name: Ada Lovelace
+  grace:
+    name: Grace Hopper

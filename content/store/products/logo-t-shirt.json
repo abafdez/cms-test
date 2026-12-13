@@ -1,0 +1,40 @@
+{
+  "order": 2,
+  "title": "Logo T-shirt",
+  "sku": "TEE-0001",
+  "number": 2,
+  "category": "clothing",
+  "price": 24,
+  "sale_price": null,
+  "discount": null,
+  "stock": 18,
+  "featured": true,
+  "images": [
+    "/store/images/tee.svg"
+  ],
+  "description": "Organic cotton, printed in Europe. Runs _slightly_ small: take a size up.",
+  "specs": {
+    "Material": "100% organic cotton",
+    "Fit": "Regular"
+  },
+  "variants": [
+    {
+      "name": "S",
+      "color": "#ff3e00",
+      "sku": "TEE-0001-S",
+      "stock": 4
+    },
+    {
+      "name": "M",
+      "color": "#ff3e00",
+      "sku": "TEE-0001-M",
+      "stock": 8
+    },
+    {
+      "name": "L",
+      "color": "#ff3e00",
+      "sku": "TEE-0001-L",
+      "stock": 6
+    }
+  ]
+}

@@ -24,7 +24,7 @@ The point is to see what Sveltia and each framework do on their own, so the base
 to stock as possible:
 
 - **Sveltia CMS as it ships:** the latest release from unpkg, unpinned, configured only through
-  YAML (`cms/config.yml` and each site's `admin/site.yml`). No `CMS.registerPreviewTemplate`, no
+  YAML (`cms/config.yml`, `cms/showcase.yml` and each site's `admin/site.yml`). No `CMS.registerPreviewTemplate`, no
   editor components, no `CMS_MANUAL_INIT`, no script of ours in `admin/`. A spike may add them on
   its branch, and says so in its doc.
 - **Each framework as its docs show it:** the default project shape, its own idioms (content
@@ -35,7 +35,9 @@ to stock as possible:
 
 ## Content: what every site can read
 
-`content/` is shared: every post must build in all three sites.
+`content/` is shared: every post must build in all three sites. The rest of `content/` is the
+showcase (`cms/showcase.yml`, `docs/showcase.md`), which no site renders yet; keep its bodies
+portable too, so they can be.
 
 - **The body is portable markdown.** No directives, HTML or Svelte syntax. Components go in the
   front matter `blocks` list. A new block type changes three places (README, "The content
@@ -62,12 +64,15 @@ three sites).
 - Astro 7's `astro dev` detaches into the background when it has no terminal (as from Claude's
   shell): stop it with `pnpm astro dev stop` in that site's folder. Stop only servers you started.
 - To try the CMS in a browser without signing in or a folder picker: intercept
-  `/admin/config.yml` and replace its `backend:` block with `backend: { name: test-repo }`. Files
-  then live in the browser's storage (`navigator.storage.getDirectory()`, under
-  `sveltia-cms-test/`), not on disk.
+  `/admin/config.yml` and replace its `backend:` block with `backend: { name: test-repo }`. The CMS
+  asks for it with a cache-busting query (`config.yml?_=…`), so match the URL with a regular
+  expression, not a glob. Files then live in the browser's storage
+  (`navigator.storage.getDirectory()`, under `sveltia-cms-test/`), not on disk: to try the real
+  content, copy `content/` there first, with the same paths, then click Work with Test Repository.
 
 ## Docs
 
-`docs/` is committed and public, in English (so are the sample posts). One file per concept or
+`docs/` is committed and public, in English (so are the sample posts; the showcase blog, FAQ,
+pages and strings also have Spanish and French translations, to show i18n). One file per concept or
 experiment: the question, its status, the date and versions measured, and where it can be seen. Nothing private: no local paths, names or
 email addresses, no links to the workspace's `notes/`.

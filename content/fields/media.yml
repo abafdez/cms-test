@@ -1,0 +1,8 @@
+image: /uploads/fields/sample-1.svg
+gallery:
+  - /uploads/fields/sample-2.svg
+  - /uploads/fields/sample-3.svg
+pdf: ''
+folder: /uploads/blog
+field_folder: /uploads/fields/sample-1.svg
+webp: ''

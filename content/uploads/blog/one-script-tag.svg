@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#1f2937"/>
+  <circle cx="984" cy="135" r="236" fill="#ffffff" opacity="0.12"/>
+  <text x="72" y="418" font-family="system-ui, sans-serif" font-size="81" font-weight="700" fill="#ffffff">One script tag</text>
+  <text x="72" y="513" font-family="system-ui, sans-serif" font-size="37" fill="#ffffff" opacity="0.8">Coming from Netlify or Decap CMS</text>
+</svg>

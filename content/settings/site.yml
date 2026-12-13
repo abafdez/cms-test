@@ -1,0 +1,12 @@
+title: Kitchen sink
+tagline: Everything Sveltia CMS can do
+logo: /brand/logo.svg
+theme:
+  primary: '#ff3e00'
+  accent: '#2f6f8f'
+  mode: auto
+social:
+  GitHub: https://github.com/sveltia/sveltia-cms
+  Website: https://sveltiacms.app
+maintenance: false
+head: <meta name="theme-color" content="#ff3e00">

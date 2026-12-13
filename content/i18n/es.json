@@ -1,0 +1,10 @@
+{
+  "language": "Español",
+  "strings": {
+    "read_more": "Leer más",
+    "add_to_cart": "Añadir a la cesta",
+    "out_of_stock": "Agotado",
+    "posted_by": "Publicado por",
+    "upcoming_events": "Próximos eventos"
+  }
+}

@@ -1,0 +1,18 @@
+en:
+  name: Leo Brandt
+  id: author-3p8d1f6h9j2k5l7m4n0q8r1s6t
+  avatar: /uploads/authors/leo-brandt.svg
+  role: writer
+  email: leo@example.com
+  website: ''
+  bio: Writes the guides and the release notes. Prefers short sentences and working examples.
+  links:
+    - platform: Bluesky
+      url: https://bsky.app/profile/example-leo.bsky.social
+  languages:
+    - en
+  accent: '#2f6f8f'
+  joined: 2025-09-02
+  active: true
+es:
+  bio: Escribe las guías y las notas de versión. Prefiere las frases cortas y los ejemplos que funcionan.

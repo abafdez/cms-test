@@ -1,0 +1,15 @@
+few: medium
+many: Mar
+labelled: 2
+several:
+  - red
+  - blue
+author: mara-okafor
+products:
+  - TEE-0001
+  - MUG-0001
+menu_link: /blog/
+pairs:
+  Framework: Astro
+  Language: JavaScript
+  Package manager: pnpm

@@ -1,0 +1,15 @@
+plain: Hello, kitchen sink
+counted: Twenty-odd characters
+patterned: '#sveltia'
+url: https://sveltiacms.app
+email: someone@example.com
+handle: '@kitchensink@mastodon.social'
+# Written above this field in the file, for developers. Not shown in the editor.
+comment_demo: Look at this file in an editor to see the comment above.
+readonly: You can't change this.
+paragraph: |-
+  Several lines of plain text.
+  No bold, no links: what you type is what is saved.
+secret: created by kitchen-sink on 2026-12-14T00:00:00
+id: 0b6c1e1a-3f4b-4a8e-9c2d-7e5f1a9b3c4d
+short_id: item_3k7m1q9x5c2v8b4n6z0r1t3y5w

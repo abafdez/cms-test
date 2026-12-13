@@ -1,0 +1,67 @@
+[
+  {
+    "en": {
+      "question": "Do I need a server or a database?",
+      "answer": "No. The CMS is one script that runs in the browser, and the content is files in your Git repository.",
+      "topic": "General"
+    },
+    "es": {
+      "question": "¿Necesito un servidor o una base de datos?",
+      "answer": "No. El CMS es un único script que se ejecuta en el navegador, y el contenido son archivos de tu repositorio Git.",
+      "topic": "General"
+    },
+    "fr": {
+      "question": "Faut-il un serveur ou une base de données ?",
+      "answer": "Non. Le CMS est un seul script qui tourne dans le navigateur, et le contenu, ce sont les fichiers de votre dépôt Git.",
+      "topic": "General"
+    }
+  },
+  {
+    "en": {
+      "question": "Which version should the script tag load?",
+      "answer": "None: leave the version out of the unpkg URL, so you always get the latest release and its fixes.",
+      "topic": "Setup"
+    },
+    "es": {
+      "question": "¿Qué versión debe cargar la etiqueta script?",
+      "answer": "Ninguna: deja la versión fuera de la URL de unpkg y tendrás siempre la última versión con sus correcciones.",
+      "topic": "Setup"
+    }
+  },
+  {
+    "en": {
+      "question": "Can I try it without signing in?",
+      "answer": "Yes. Run the site locally, open **/admin/** in Chrome or Edge and choose **Work with Local Repository**.",
+      "topic": "Setup"
+    },
+    "es": {
+      "question": "¿Puedo probarlo sin iniciar sesión?",
+      "answer": "Sí. Ejecuta el sitio en local, abre **/admin/** en Chrome o Edge y elige **Work with Local Repository**.",
+      "topic": "Setup"
+    }
+  },
+  {
+    "en": {
+      "question": "Where do uploaded images go?",
+      "answer": "Into the repository, in the `media_folder`, unless you set up a cloud storage service such as Cloudinary or ImageKit.",
+      "topic": "Content"
+    },
+    "es": {
+      "question": "¿Dónde van las imágenes que subo?",
+      "answer": "Al repositorio, en la carpeta `media_folder`, salvo que configures un servicio en la nube como Cloudinary o ImageKit.",
+      "topic": "Content"
+    }
+  },
+  {
+    "en": {
+      "question": "Will my Decap CMS configuration work?",
+      "answer": "Mostly as is. Change the script tag, then check sign-in and any `date` fields, which become `datetime`.",
+      "topic": "Migration"
+    },
+    "es": {
+      "question": "¿Funcionará mi configuración de Decap CMS?",
+      "answer": "Casi sin cambios. Cambia la etiqueta script y revisa el inicio de sesión y los campos `date`, que pasan a ser `datetime`.",
+      "topic": "Migration"
+    }
+  }
+]

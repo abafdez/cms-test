@@ -1,0 +1,21 @@
+{
+  "order": 3,
+  "title": "Sticker pack",
+  "sku": "STK-0001",
+  "number": 3,
+  "category": "stationery",
+  "price": 5,
+  "sale_price": 4,
+  "discount": 20,
+  "stock": 120,
+  "featured": false,
+  "images": [
+    "/store/images/stickers.svg"
+  ],
+  "description": "Five vinyl stickers. Weatherproof, laptop-friendly.",
+  "specs": {
+    "Count": "5",
+    "Finish": "Matte"
+  },
+  "variants": []
+}

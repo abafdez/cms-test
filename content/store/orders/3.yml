@@ -1,0 +1,21 @@
+placed: 2026-12-12T09:15:30
+status: pending
+customer:
+  name: Claire Martin
+  email: claire@example.com
+  address: |-
+    12 rue de la Paix
+    75002 Paris
+lines:
+  - product: BAG-0001
+    quantity: 1
+    price: 18
+    amount: 18
+  - product: STK-0001
+    quantity: 3
+    price: 4
+    amount: 12
+shipping: 0
+items: 4
+total: 30
+notes: Free shipping code applied.

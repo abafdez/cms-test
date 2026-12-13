@@ -1,0 +1,13 @@
+categories:
+  - name: Releases
+    slug: releases
+    description: What's new in each version of Sveltia CMS.
+    color: '#ff3e00'
+  - name: Guides
+    slug: guides
+    description: How to do one thing, step by step.
+    color: '#2f6f8f'
+  - name: Migration
+    slug: migration
+    description: Moving from Netlify CMS or Decap CMS.
+    color: '#6b4fa3'

@@ -12,6 +12,11 @@ is one question, measured in the kitchen sinks, with what we found.
 - [Blocks](field-layout/blocks.md): components in the body or in the front matter, how far Sveltia
   goes unchanged, and that blocks should be reorderable.
 
+## Showcase
+
+- [The showcase collections](showcase.md): collections that use every option Sveltia ships, which
+  file shows which feature, what isn't covered, and the bugs found on the way.
+
 ## Experiments
 
 - [Directives in a shared body](experiments/directives.md): one directive syntax for SvelteKit +

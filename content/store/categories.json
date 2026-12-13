@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Mugs",
+    "slug": "mugs",
+    "description": "Ceramic, dishwasher-safe.",
+    "icon": "coffee"
+  },
+  {
+    "name": "Clothing",
+    "slug": "clothing",
+    "description": "Organic cotton.",
+    "icon": "apparel"
+  },
+  {
+    "name": "Stationery",
+    "slug": "stationery",
+    "description": "Paper goods and stickers.",
+    "icon": "edit_note"
+  },
+  {
+    "name": "Bags",
+    "slug": "bags",
+    "description": "",
+    "icon": "shopping_bag"
+  }
+]

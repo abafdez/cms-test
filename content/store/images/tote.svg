@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#f4f1ec"/>
+  <path d="M220 300 h360 l-30 340 h-300z" fill="#d9c7a7"/><path d="M310 300 v-60 a90 90 0 0 1 180 0 v60" fill="none" stroke="#d9c7a7" stroke-width="24"/>
+  <text x="400" y="720" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" fill="#3b3b3b">Tote bag</text>
+</svg>

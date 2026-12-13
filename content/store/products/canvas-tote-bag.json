@@ -1,0 +1,18 @@
+{
+  "order": 5,
+  "title": "Canvas tote bag",
+  "sku": "BAG-0001",
+  "number": 5,
+  "category": "bags",
+  "price": 18,
+  "sale_price": null,
+  "discount": null,
+  "stock": 25,
+  "featured": false,
+  "images": [
+    "/store/images/tote.svg"
+  ],
+  "description": "Heavy canvas, long handles, an inside pocket for keys.",
+  "specs": {},
+  "variants": []
+}

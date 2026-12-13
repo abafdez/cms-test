@@ -1,0 +1,16 @@
+email: hello@example.com
+phone: '+34 600 000 000'
+address: |-
+  Calle Mayor 1
+  28013 Madrid
+location: '{"type":"Point","coordinates":[-3.70779,40.41553]}'
+hours:
+  - day: Monday
+    opens: '09:00'
+    closes: '17:00'
+  - day: Wednesday
+    opens: '09:00'
+    closes: '17:00'
+  - day: Friday
+    opens: '09:00'
+    closes: '14:00'

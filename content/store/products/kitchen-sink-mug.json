@@ -1,0 +1,36 @@
+{
+  "order": 1,
+  "title": "Kitchen sink mug",
+  "sku": "MUG-0001",
+  "number": 1,
+  "category": "mugs",
+  "price": 14,
+  "sale_price": 11.9,
+  "discount": 15,
+  "stock": 42,
+  "featured": true,
+  "images": [
+    "/store/images/mug-black.svg",
+    "/store/images/mug-white.svg"
+  ],
+  "description": "A **350 ml** mug with the kitchen sink logo. Holds coffee, tea or pens.",
+  "specs": {
+    "Capacity": "350 ml",
+    "Material": "Stoneware",
+    "Dishwasher": "Yes"
+  },
+  "variants": [
+    {
+      "name": "Black",
+      "color": "#222222",
+      "sku": "MUG-0001-BLK",
+      "stock": 30
+    },
+    {
+      "name": "White",
+      "color": "#ffffff",
+      "sku": "MUG-0001-WHT",
+      "stock": 12
+    }
+  ]
+}
