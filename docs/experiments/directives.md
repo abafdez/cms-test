@@ -31,6 +31,15 @@ Two findings matter beyond directives:
   `::name[label](key=value)`. Both read `std::vector`, `fe80::1`, `10:30` and `a:b` in prose as
   prose. mdsvex requires brackets on an inline directive so that `:tada:` stays text.
 
+Escaping braces, measured the same day:
+
+- `\{a, b\}` (CommonMark backslash escape) and `&#123;` both render as `{` in the SvelteKit and
+  Astro sites. Braces inside inline code and fenced code are already safe in mdsvex.
+- Sveltia keeps `\{` and `&#123;` through a save, and shows them as `{` in the editor.
+- A `{` **typed** in Sveltia's rich-text editor is saved raw, so escaping by hand protects only
+  content written outside the CMS. Anything edited in the CMS needs a build (or a check) before it
+  lands.
+
 Also found along the way:
 
 - `marked-directive` (1.0.7) is unusable here. It turned `a:b` into `a<b></b>`, split `std::vector`
