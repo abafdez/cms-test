@@ -1,0 +1,29 @@
+# Tasks for the kitchen sinks. Node comes from the workspace's mise.toml one folder up.
+# Run them from anywhere in cms-test: `mise run dev:astro`, or `mise tasks` to list them.
+# Each site serves the CMS at /admin/index.html; choose "Work with Local Repository" and pick
+# this folder (cms-test), since content/ and cms/ are shared by all three.
+
+[tasks."dev:sveltekit"]
+description = "SvelteKit + mdsvex kitchen sink on http://localhost:5301 (CMS at /admin/index.html)"
+dir = "{{config_root}}/sites/sveltekit-mdsvex"
+run = "pnpm dev"
+
+[tasks."dev:astro"]
+description = "Astro kitchen sink on http://localhost:5302 (CMS at /admin/index.html)"
+dir = "{{config_root}}/sites/astro"
+run = "pnpm dev"
+
+[tasks."dev:astro-svelte"]
+description = "Astro + Svelte kitchen sink on http://localhost:5303 (CMS at /admin/index.html)"
+dir = "{{config_root}}/sites/astro-svelte"
+run = "pnpm dev"
+
+[tasks.build]
+description = "Build every kitchen sink, to catch content one of them can't read"
+dir = "{{config_root}}"
+run = "pnpm build"
+
+[tasks.check]
+description = "Formatting, and each site's own checks"
+dir = "{{config_root}}"
+run = ["pnpm lint", "pnpm check"]

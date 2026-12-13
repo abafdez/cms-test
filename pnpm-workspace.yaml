@@ -1,4 +1,9 @@
+packages:
+  - packages/*
+  - sites/*
 allowBuilds:
   sharp: true
   esbuild: true
 engineStrict: true
+minimumReleaseAgeExclude:
+  - svelte@5.61.0

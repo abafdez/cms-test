@@ -1,0 +1,4 @@
+# This site's part of the Sveltia config; the rest is cms/config.yml (config.yml here).
+app_title: Kitchen sink · Astro + Svelte
+# Where "View on Live Site" and each entry's link go: this site, in dev.
+site_url: http://localhost:5303

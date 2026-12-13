@@ -1,0 +1,30 @@
+{
+	"name": "sveltekit-mdsvex",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"description": "Kitchen sink: SvelteKit, with mdsvex compiling the shared posts into Svelte components",
+	"scripts": {
+		"dev": "vite dev --port 5301 --strictPort",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json"
+	},
+	"dependencies": {
+		"@cms-test/shared": "workspace:*"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"mdsvex": "^1.2.0",
+		"svelte": "^5.61.0",
+		"svelte-check": "^4.6.0",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.2"
+	}
+}

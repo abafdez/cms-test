@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS, the part every kitchen sink shares: the content, where it lives and its fields.
+# Each site's /admin/index.html loads this file (as /admin/config.yml, a symlink to here) and
+# then its own /admin/site.yml (its title and address). Sveltia merges them, lists added together.
+#
+# Paths are from the repository root: in dev, "Work with Local Repository" and pick cms-test.
+
+backend:
+  name: github
+  repo: abafdez/cms-test
+  branch: main
+
+# Uploads are shared too: each site serves content/uploads at /uploads (a symlink in its
+# public folder).
+media_folder: content/uploads
+public_folder: /uploads
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: content/posts
+    create: true
+    slug: '{{slug}}'
+    preview_path: posts/{{slug}}
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      # Portable markdown only: every site reads this body. See docs/experiments/directives.md
+      # for why components don't go in it (yet).
+      - { name: body, label: Body, widget: richtext, required: false }
+      # Blocks after the body, in an order the editor can change: drag an item by its handle,
+      # or Move Up/Down. Plain data, so every site can render it its own way. Each site keeps
+      # its own list of the types it knows; keep them in step with these.
+      - name: blocks
+        label: Blocks
+        label_singular: Block
+        widget: list
+        required: false
+        collapsed: auto
+        types:
+          - name: text
+            label: Text
+            widget: object
+            summary: '{{fields.body | truncate(60)}}'
+            fields:
+              - { name: body, label: Text, widget: richtext }
+          - name: yt
+            label: YouTube
+            widget: object
+            summary: 'YouTube: {{fields.title}}'
+            fields:
+              - { name: src, label: YouTube link, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: thumbnail, label: Thumbnail (16:9), widget: image, required: false }
+              - { name: caption, label: Caption, widget: string, required: false }

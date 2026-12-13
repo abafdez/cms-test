@@ -1,0 +1,24 @@
+# Docs
+
+Concepts and experiments for Sveltia CMS, tried in the kitchen sinks of this repository. A
+concept is a design we're thinking through, usually something to propose upstream. An experiment
+is one question, measured in the kitchen sinks, with what we found.
+
+## Concepts
+
+- [Field layout in the entry editor](field-layout/spike.md): putting fields side by side (Title,
+  Date and Published on one line), what other CMSes do, and a backwards-compatible proposal for
+  Sveltia. Its [references](field-layout/references.md) collect the threads and UX reading.
+- [Blocks](field-layout/blocks.md): components in the body or in the front matter, how far Sveltia
+  goes unchanged, and that blocks should be reorderable.
+
+## Experiments
+
+- [Directives in a shared body](experiments/directives.md): one directive syntax for SvelteKit +
+  mdsvex and Astro? (Open.)
+
+## Writing one
+
+One file per concept or experiment. Start with the question and its status (open, settled,
+dropped), date what you measured and with which versions, and link the kitchen sink or branch
+where it can be seen. Screenshots go in an `images/` folder next to the file.

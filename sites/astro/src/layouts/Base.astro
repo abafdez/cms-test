@@ -1,0 +1,22 @@
+---
+import '@cms-test/shared/site.css';
+
+/** @type {{ title?: string }} */
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title ? `${title} · ` : ''}Kitchen sink · Astro</title>
+	</head>
+	<body>
+		<header class="site">
+			<a href="/">Astro</a>
+			<a href="/admin/index.html">CMS</a>
+		</header>
+		<slot />
+	</body>
+</html>

@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Blocks from '../../components/Blocks.astro';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+	return (await getCollection('posts')).map((post) => ({
+		params: { slug: post.id },
+		props: { post }
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title}>
+	<article class="prose">
+		<p class="date">{post.data.date.toISOString().slice(0, 10)}</p>
+		<h1>{post.data.title}</h1>
+		<Content />
+		<Blocks blocks={post.data.blocks} />
+	</article>
+</Base>

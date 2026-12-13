@@ -1,0 +1,14 @@
+---
+// The frontmatter's blocks, in their order, as Astro components. The schema has already
+// checked them (content.config.js), so every type here is one it knows. A text block is
+// markdown, rendered with marked: Astro renders only an entry's body itself.
+import { marked } from 'marked';
+import YouTube from './YouTube.astro';
+
+/** @type {{ blocks: import('astro:content').CollectionEntry<'posts'>['data']['blocks'] }} */
+const { blocks } = Astro.props;
+---
+
+{blocks.map((block) =>
+	block.type === 'text' ? <Fragment set:html={marked.parse(block.body)} /> : <YouTube {...block} />
+)}

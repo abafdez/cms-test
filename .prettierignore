@@ -5,8 +5,11 @@ yarn.lock
 bun.lock
 bun.lockb
 
-# Miscellaneous
-/static/
+# Build output
+.astro
+.svelte-kit
+build
+dist
 
 # Written by Sveltia CMS, in its own style
 /content/
