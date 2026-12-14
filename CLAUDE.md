@@ -39,8 +39,9 @@ to stock as possible:
 ## Content: what every site can read
 
 `content/` is shared: every post must build in all three sites. The rest of `content/` is the
-showcase (`cms/showcase.yml`, `docs/showcase.md`), which no site renders yet; keep its bodies
-portable too, so they can be.
+showcase (`cms/showcase.yml`, `docs/showcase.md`), which the sites show with generic views (the
+list in `packages/shared/collections.js`); keep its bodies portable too, and its links ending in
+`/`.
 
 - **The body is portable markdown.** No directives, HTML or Svelte syntax. Components go in the
   front matter `blocks` list. A new block type changes three places (README, "The content

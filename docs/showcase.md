@@ -4,8 +4,9 @@
 set of collections that tries to use every option it ships, with sample content in each, so any
 feature can be opened and tried in the editor.
 
-**Status:** settled for Sveltia CMS 5.7.5 (14 December 2026). The sites don't render this content
-yet: only `content/posts` is read by them.
+**Status:** settled for Sveltia CMS 5.7.5 (14 December 2026). Every site shows each collection
+as a generic page, with no component of its own: a list at `/<collection>/` and every field of an
+entry at `/<collection>/<id>/` (see [Sites](guidelines/sites.md#showcase-views)).
 
 **Where:** [`cms/showcase.yml`](../cms/showcase.yml), loaded by every site's
 `/admin/index.html` after `cms/config.yml`. Sveltia deep-merges the two and adds the lists

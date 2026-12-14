@@ -1,0 +1,50 @@
+---
+// A showcase collection: its own page, if it has an index file (docs/index.md, events/_index.toml),
+// then its entries, each linked to its page.
+import { entryTitle, inView, isIndex, showcase } from '@cms-test/shared/collections.js';
+import { getCollection, render } from 'astro:content';
+import Data from '@cms-test/shared/Data.svelte';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+	return showcase.map((collection) => ({
+		params: { collection: collection.name },
+		props: { collection }
+	}));
+}
+
+const { collection } = Astro.props;
+const all = (await getCollection(/** @type {any} */ (collection.source ?? collection.name)))
+	.filter((entry) => inView(collection, entry.data))
+	.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+const index = all.find((entry) => isIndex(entry.id));
+const entries = all.filter((entry) => entry !== index);
+const Content = index?.rendered ? (await render(index)).Content : null;
+---
+
+<Base title={collection.label}>
+	<main class="prose">
+		<h1>{index ? entryTitle(index.data, index.id) : collection.label}</h1>
+		<p>{collection.description}</p>
+		{index && (
+			<section class="index">
+				<p class="date">{index.id}</p>
+				<Data value={index.data} />
+				{Content && (
+					<section class="body">
+						<Content />
+					</section>
+				)}
+			</section>
+		)}
+		<h2>Entries</h2>
+		<ul class="entries">
+			{entries.map((entry) => (
+				<li>
+					<a href={`/${collection.name}/${entry.id}/`}>{entryTitle(entry.data, entry.id)}</a>{' '}
+					<small>{entry.id}</small>
+				</li>
+			))}
+		</ul>
+	</main>
+</Base>

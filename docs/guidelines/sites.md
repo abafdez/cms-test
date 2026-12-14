@@ -49,3 +49,30 @@ same files.
 `packages/shared` holds what all three sites use: the stylesheet, the Posts schema, the list of
 showcase collections and the components both Svelte sites render. Keep it small: a site's own
 idioms stay in the site.
+
+## Showcase views
+
+Every showcase collection has two generic pages in each site, with no component written for it:
+the list at `/<collection>/` and the entry at `/<collection>/<id>/`, which shows every saved field
+and then the body. `packages/shared/collections.js` lists the collections, where each one's files
+are, and how an id and a title are taken from them; a new collection is added there.
+
+- **The id is the file path** under the collection's folder, without the extension and without a
+  final `/index` (`docs/configuration/fields`). A file collection's items are numbered from 1.
+- **An index file is the collection page**, not an entry: `docs/index.md` and `events/_index.toml`
+  are shown at the top of `/docs/` and `/events/`. As an entry, `/docs/index/`, the relative links
+  in its body would point one level too deep.
+- **Every URL ends in `/`.** Relative links in the bodies (`../fields/`) resolve against it, and
+  the prerender fails on the ones that don't. SvelteKit needs `trailingSlash = 'always'`; its rest
+  parameter (`[...id]`) then keeps the slash, so strip it before comparing ids.
+- **Only `http(s)` values become links.** A site path saved in a field (`/about/`) may not exist in
+  every site, and SvelteKit's prerender fails on a dead link.
+- **A filtered collection** (Featured products) reads its source collection's files and keeps the
+  entries that match the filter, as Sveltia does.
+- **Astro loses the offset of a TOML datetime**: the content store keeps a plain `Date`, shown in
+  UTC. SvelteKit keeps what `smol-toml` gives.
+- **Astro's `file()` takes an item's id from `id`, or else `slug`.** Our numbering puts an `id` on
+  each item; the entry page leaves it out, since it isn't saved in the file.
+- **No JSDoc cast inside a Svelte attribute.** Prettier's Svelte plugin drops the closing
+  parenthesis of `href={/** @type {string} */ (value)}` and breaks the component. Convert the
+  value instead (`String(value)`), or cast in the script.

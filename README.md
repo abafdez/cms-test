@@ -27,8 +27,9 @@ ours. Its `admin/` folder has:
 - `showcase.yml`, a symlink to `cms/showcase.yml`;
 - `site.yml`, the site's own title and address.
 
-The sites only render the posts. The showcase collections are there to try in the CMS; what each
-one shows is in [docs/showcase.md](docs/showcase.md).
+The sites render the posts with their blocks, and every showcase collection with generic views: a
+list at `/<collection>/` and every field of an entry at `/<collection>/<id>/`, linked from the home
+page. What each collection shows is in [docs/showcase.md](docs/showcase.md).
 
 `uploads` in each site's public folder is a symlink to `content/uploads`.
 

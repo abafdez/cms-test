@@ -97,3 +97,52 @@ article.prose {
 	background: var(--surface-2);
 	white-space: pre-wrap;
 }
+
+/* The showcase views: lists of entries, and an entry's data as it was saved. */
+nav.collections ul,
+ul.entries {
+	padding-left: 1.25rem;
+}
+.entries small,
+.collections small {
+	color: var(--text-2);
+	font-family: var(--font-code);
+	font-size: 0.8rem;
+}
+dl.data {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25rem 1rem;
+	margin: 0;
+	font-size: 0.95rem;
+}
+dl.data dt {
+	color: var(--text-2);
+	font: 0.85rem var(--font-code);
+	padding-top: 0.2rem;
+}
+dl.data dd {
+	margin: 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+dl.data dd > dl.data,
+dl.data dd > ol.data-list {
+	padding: 0.5rem;
+	border-left: 2px solid var(--border);
+}
+ol.data-list {
+	margin: 0;
+	padding-left: 1.5rem;
+}
+.data .text {
+	white-space: pre-line;
+}
+.empty {
+	color: var(--text-2);
+}
+section.body {
+	margin-top: 2rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
+}

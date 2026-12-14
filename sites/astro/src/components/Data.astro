@@ -1,0 +1,51 @@
+---
+// Any value from an entry, shown as it is: objects as definition lists, lists as lists, web addresses as
+// links (a path on this site is text: it may not exist here). The same for every collection, so it shows what Sveltia saved, not what a page would
+// make of it. The Svelte sites share the same view as packages/shared/Data.svelte.
+
+/** @type {{ value: unknown }} */
+const { value } = Astro.props;
+
+const isLink = typeof value === 'string' && /^https?:\/\/\S+$/.test(value);
+const isDate = value instanceof Date;
+const isObject = typeof value === 'object' && value !== null && !Array.isArray(value) && !isDate;
+---
+
+{value === null || value === undefined || value === '' ? (
+	<span class="empty">—</span>
+) : typeof value === 'boolean' ? (
+	value ? (
+		'Yes'
+	) : (
+		'No'
+	)
+) : isDate ? (
+	<time>{/** @type {Date} */ value.toISOString()}</time>
+) : isLink ? (
+	<a href={/** @type {string} */ value}>{value}</a>
+) : Array.isArray(value) ? (
+	value.length ? (
+		<ol class="data-list">
+			{value.map((item) => (
+				<li>
+					<Astro.self value={item} />
+				</li>
+			))}
+		</ol>
+	) : (
+		<span class="empty">(none)</span>
+	)
+) : isObject ? (
+	<dl class="data">
+		{Object.entries(/** @type {object} */ value).map(([key, item]) => (
+			<>
+				<dt>{key}</dt>
+				<dd>
+					<Astro.self value={item} />
+				</dd>
+			</>
+		))}
+	</dl>
+) : (
+	<span class="text">{String(value)}</span>
+)}

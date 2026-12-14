@@ -2,7 +2,7 @@
 	"name": "@cms-test/shared",
 	"private": true,
 	"type": "module",
-	"description": "What the kitchen sinks share: the look, YouTube links, and the YouTube card as a Svelte component",
+	"description": "What the kitchen sinks share: the look, YouTube links and card, the Posts schema, the showcase collections and the view of an entry's data",
 	"exports": {
 		"./site.css": "./site.css",
 		"./youtube.js": "./youtube.js",
@@ -10,7 +10,13 @@
 			"svelte": "./YouTube.svelte",
 			"default": "./YouTube.svelte"
 		},
-		"./post-schema.js": "./post-schema.js"
+		"./Data.svelte": {
+			"svelte": "./Data.svelte",
+			"default": "./Data.svelte"
+		},
+		"./post-schema.js": "./post-schema.js",
+		"./collections.js": "./collections.js",
+		"./astro-collections.js": "./astro-collections.js"
 	},
 	"peerDependencies": {
 		"svelte": "^5.61.0"

@@ -1,8 +1,17 @@
 ---
+import { inView, showcase } from '@cms-test/shared/collections.js';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
 const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
+const collections = await Promise.all(
+	showcase.map(async (collection) => ({
+		...collection,
+		count: (await getCollection(/** @type {any} */ (collection.source ?? collection.name))).filter(
+			(entry) => inView(collection, entry.data)
+		).length
+	}))
+);
 ---
 
 <Base>
@@ -16,5 +25,16 @@ const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.da
 				</li>
 			))}
 		</ul>
+		<h2>Showcase</h2>
+		<nav class="collections">
+			<ul>
+				{collections.map((collection) => (
+					<li>
+						<a href={`/${collection.name}/`}>{collection.label}</a> {collection.description}{' '}
+						<small>{collection.count}</small>
+					</li>
+				))}
+			</ul>
+		</nav>
 	</main>
 </Base>

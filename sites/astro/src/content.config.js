@@ -1,8 +1,10 @@
-// The shared posts (../../content/posts) as a content collection, checked against the schema
-// both Astro kitchen sinks share (packages/shared/post-schema.js).
+// The shared content (../../content) as content collections: the posts, checked against the
+// schema both Astro kitchen sinks share (packages/shared/post-schema.js), and the showcase
+// collections, shown as data (packages/shared/astro-collections.js).
+import { showcaseLoaders } from '@cms-test/shared/astro-collections.js';
 import { postSchema } from '@cms-test/shared/post-schema.js';
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const posts = defineCollection({
@@ -10,4 +12,11 @@ const posts = defineCollection({
 	schema: postSchema(z)
 });
 
-export const collections = { posts };
+const showcase = Object.fromEntries(
+	Object.entries(showcaseLoaders({ glob, file }, '../../content')).map(([name, loader]) => [
+		name,
+		defineCollection({ loader })
+	])
+);
+
+export const collections = { posts, ...showcase };
