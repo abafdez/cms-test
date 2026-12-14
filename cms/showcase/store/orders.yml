@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The orders.
+
+collections:
+  - name: orders
+    label: Orders
+    label_singular: Order
+    description: Numbered automatically. Totals are worked out on save.
+    icon: receipt_long
+    folder: content/store/orders
+    format: yml
+    # 1.yml, 2.yml, 3.yml…
+    slug: { auto_increment: true }
+    delete: false
+    duplicate: false
+    summary: '#{{slug}} · {{customer.name}} · {{status | upper}} · €{{total}}'
+    sortable_fields:
+      - { field: placed, default_sort: desc }
+      - total
+    view_groups:
+      groups:
+        - { name: status, label: Status, field: status }
+      default: status
+    view_filters:
+      - { label: Open, field: status, in: [pending, paid] }
+      - { label: Closed, field: status, in: [shipped, cancelled] }
+    table_columns:
+      - { field: slug, label: '#' }
+      - customer.name
+      - status
+      - total
+      - placed
+    editor: { preview: false }
+    fields:
+      - name: placed
+        label: Placed
+        widget: datetime
+        auto_now: [create]
+      - name: status
+        label: Status
+        widget: select
+        options:
+          - { label: Pending, value: pending }
+          - { label: Paid, value: paid }
+          - { label: Shipped, value: shipped }
+          - { label: Cancelled, value: cancelled }
+        default: pending
+      - name: customer
+        label: Customer
+        widget: object
+        summary: '{{fields.name}} <{{fields.email}}>'
+        fields:
+          - { name: name, label: Name }
+          - { name: email, label: Email, type: email }
+          - { name: address, label: Address, widget: text }
+      - name: lines
+        label: Lines
+        label_singular: Line
+        widget: list
+        min: 1
+        summary: '{{fields.quantity}} × {{fields.product}} = €{{fields.amount}}'
+        fields:
+          - name: product
+            label: Product
+            widget: relation
+            collection: products
+            value_field: sku
+            display_fields: ['{{title}} ({{sku}})']
+            search_fields: [title, sku]
+          - { name: quantity, label: Quantity, widget: number, min: 1, default: 1 }
+          - name: price
+            label: Unit price
+            widget: number
+            value_type: float
+            min: 0
+            step: 0.01
+          # `*` is this line.
+          - name: amount
+            label: Amount
+            widget: compute
+            value_type: float
+            value: '{{fields.lines.*.price}} * {{fields.lines.*.quantity}}'
+      - name: shipping
+        label: Shipping
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+        default: 4.9
+      # The last `*` in an aggregate stands for every line.
+      - name: items
+        label: Items
+        widget: compute
+        value_type: int
+        value: 'sum({{fields.lines.*.quantity}})'
+      - name: total
+        label: Total
+        widget: compute
+        value_type: float
+        value: 'round((sum({{fields.lines.*.amount}}) + {{fields.shipping}}) * 100) / 100'
+      - { name: notes, label: Notes, widget: text, required: false }

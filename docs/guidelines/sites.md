@@ -79,7 +79,7 @@ are, and how an id and a title are taken from them; a new collection is added th
 
 ## Languages
 
-The showcase is in English and Spanish (`cms/showcase.yml`). The Astro site shows both; the other
+The showcase is in English and Spanish (`cms/showcase/i18n.yml`). The Astro site shows both; the other
 two show every file as its own entry, for now.
 
 **Shared:** `translate()` in `packages/shared/collections.js` groups a collection's files by what

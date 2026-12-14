@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The product categories.
+
+collections:
+  # Every entry in one JSON array, in the order the editor drags them into.
+  - name: product_categories
+    label: Product categories
+    label_singular: Product category
+    description: Kept in a single JSON file; the order there is the order on the site.
+    icon: category
+    file: content/store/categories.json
+    identifier_field: name
+    summary: '{{name}}'
+    fields:
+      - { name: name, label: Name }
+      - name: slug
+        label: Slug
+        pattern: ['^[a-z0-9-]+$', 'Lowercase letters, digits and hyphens only']
+        unique: true
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: icon, label: Material Symbols icon, required: false, hint: 'Like `coffee`.' }

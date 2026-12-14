@@ -27,7 +27,7 @@ The point is to see what Sveltia and each framework do on their own, so the base
 to stock as possible:
 
 - **Sveltia CMS as it ships:** the latest release from unpkg, unpinned, configured only through
-  YAML (`cms/config.yml`, `cms/showcase.yml` and each site's `admin/site.yml`). No `CMS.registerPreviewTemplate`, no
+  YAML (`cms/config.yml`, the files in `cms/showcase/` and each site's `admin/site.yml`). No `CMS.registerPreviewTemplate`, no
   editor components, no `CMS_MANUAL_INIT`, no script of ours in `admin/`. A spike may add them on
   its branch, and says so in its doc.
 - **Each framework as its docs show it:** the default project shape, its own idioms (content
@@ -39,7 +39,7 @@ to stock as possible:
 ## Content: what every site can read
 
 `content/` is shared: every post must build in all three sites. The rest of `content/` is the
-showcase (`cms/showcase.yml`, `docs/showcase.md`), which the sites show with generic views (the
+showcase (`cms/showcase/`, `docs/showcase.md`), which the sites show with generic views (the
 list in `packages/shared/collections.js`); keep its bodies portable too, and its links ending in
 `/`.
 

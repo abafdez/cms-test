@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The navigation menus.
+
+singletons:
+  - name: navigation
+    label: Navigation
+    icon: menu
+    file: content/settings/navigation.json
+    fields:
+      - name: main
+        label: Main menu
+        label_singular: Link
+        widget: list
+        summary: '{{fields.label}} → {{fields.url}}'
+        fields:
+          - { name: label, label: Label }
+          - { name: url, label: URL }
+          - name: children
+            label: Submenu
+            label_singular: Link
+            widget: list
+            required: false
+            summary: '{{fields.label}}'
+            fields:
+              - { name: label, label: Label }
+              - { name: url, label: URL }
+      - name: footer
+        label: Footer links
+        label_singular: Link
+        widget: list
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: Label }
+          - { name: url, label: URL }
+          - { name: external, label: Opens in a new tab, widget: boolean, required: false }

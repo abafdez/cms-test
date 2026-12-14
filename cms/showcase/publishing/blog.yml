@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The blog. It opens the Publishing group, so the divider before it is here.
+
+collections:
+  # ---------------------------------------------------------------------------------------------
+  # Publishing: a multilingual blog, its authors and its categories
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: blog
+    label: Blog
+    label_singular: Blog post
+    description: News, in English and Spanish. One Markdown file per language.
+    icon: newspaper
+    folder: content/blog
+    # A subfolder per year, from the date the entry was created.
+    path: '{{year}}/{{slug}}'
+    slug:
+      template: '{{title}}'
+      editable: [create]
+      hint: The file name. It can't be changed once the post is saved.
+    i18n: true # inherits multiple_files: hello.en.md, hello.es.md
+    media_folder: /content/uploads/blog
+    public_folder: /uploads/blog
+    summary: "{{title}} · {{date | date('D MMM YYYY')}} · {{locales}}"
+    thumbnail: cover
+    sortable_fields:
+      - { field: date, default_sort: desc }
+      - title
+    view_filters:
+      filters:
+        - { name: published, label: Published, field: draft, ne: true }
+        - { name: drafts, label: Drafts, field: draft, eq: true }
+        - { name: featured, label: Featured, field: featured, eq: true }
+      default: published
+    view_groups:
+      groups:
+        - { name: year, label: Year, field: date, pattern: '^\d{4}' }
+        - { name: category, label: Category, field: category }
+    table_columns:
+      - title
+      - date
+      - category
+      - draft
+      - { field: '{{locales}}', label: Languages }
+    bulk_edit:
+      fields: [category, draft, featured]
+    fields:
+      - name: title
+        label: Title
+        label_localized: { es: Título }
+        i18n: true
+        maxlength: 90
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: '{{now}}'
+        i18n: duplicate
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        i18n: duplicate
+        hint: Drafts stay out of the site. Untick to publish.
+      - name: featured
+        label: Featured
+        widget: boolean
+        required: false
+        i18n: duplicate
+      - name: authors
+        label: Authors
+        widget: relation
+        collection: authors
+        value_field: '{{slug}}'
+        display_fields: ['{{name}} ({{role}})']
+        search_fields: [name, role]
+        multiple: true
+        min: 1
+        max: 3
+        i18n: duplicate
+      # A relation to a list inside a file: the categories live in one YAML file.
+      - name: category
+        label: Category
+        widget: relation
+        collection: taxonomy
+        file: categories
+        value_field: categories.*.slug
+        display_fields: [categories.*.name]
+        i18n: duplicate
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        hint: Comma-separated, lowercase.
+        i18n: duplicate
+      - name: cover
+        label: Cover image
+        widget: image
+        required: false
+        i18n: duplicate
+      - name: summary
+        label: Summary
+        widget: text
+        maxlength: 200
+        # Required in English only; the other languages may leave it empty.
+        required: [en]
+        i18n: true
+      - name: body
+        label: Body
+        widget: richtext
+        i18n: true
+      - name: updated
+        label: Last updated
+        widget: datetime
+        auto_now: [update]
+        required: false
+        i18n: duplicate

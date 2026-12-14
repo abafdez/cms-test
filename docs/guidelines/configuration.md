@@ -4,13 +4,19 @@
 
 - The configuration is YAML, in `cms/`. Each site's `admin/index.html` loads the files with one
   `<link href="…" type="application/yaml" rel="cms-config-url" />` each, in order:
-  `config.yml` (backend, media, Posts), `showcase.yml` (the showcase collections) and the site's
-  own `site.yml` (`app_title`, `site_url`).
+  `config.yml` (backend, media, Posts), the showcase (`showcase/…`, one file per collection) and
+  the site's own `site.yml` (`app_title`, `site_url`).
 - Sveltia **deep-merges** the files and **concatenates lists**. A later file can add collections
   but can't replace or remove one, and a key set in two files keeps the later value. Keep each
   option in one file.
-- A new shared file needs a symlink in each site's `admin/` folder, like `config.yml`, and its
-  own `<link>` in each `index.html`.
+- A new shared file needs its own `<link>` in each `index.html`, and, outside `cms/showcase/`, a
+  symlink in each site's `admin/` folder, like `config.yml`. The showcase folder is linked whole
+  (`admin/showcase` → `cms/showcase`).
+- **One collection per file** in the showcase, in the folder of its sidebar group. A divider
+  goes at the top of its group's first file. The order of the links is the order in the sidebar.
+- **YAML anchors only reach within their file**: Sveltia parses each file on its own before the
+  merge. Collections that share fields through an anchor share a file (Products and Featured
+  products).
 - Start every file with the schema comment, so editors validate and complete it:
 
   ```yaml

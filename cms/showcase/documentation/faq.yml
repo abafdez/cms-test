@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The FAQ.
+
+collections:
+  - name: faq
+    label: FAQ
+    label_singular: Question
+    description: Every question in one JSON file, with all languages in each item.
+    icon: help
+    file: content/faq.json
+    i18n: true # single_file: each item holds { en: {…}, es: {…} }
+    identifier_field: question
+    summary: '{{question}} · {{topic}}'
+    view_groups:
+      - { label: Topic, field: topic }
+    fields:
+      - { name: question, label: Question, i18n: true }
+      - name: answer
+        label: Answer
+        widget: richtext
+        i18n: true
+        minimal: true
+        multiline: false
+        buttons: [bold, italic, code, link]
+      - name: topic
+        label: Topic
+        widget: select
+        options: [General, Setup, Content, Migration]
+        i18n: duplicate

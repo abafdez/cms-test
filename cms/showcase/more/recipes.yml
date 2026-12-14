@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The recipes.
+
+collections:
+  - name: recipes
+    label: Recipes
+    label_singular: Recipe
+    description: Page bundles, each image next to its recipe. Up to 12.
+    icon: restaurant
+    folder: content/recipes
+    path: '{{slug}}/index'
+    # Empty paths mean "next to the entry": content/recipes/gazpacho/gazpacho.svg.
+    media_folder: ''
+    public_folder: ''
+    limit: 12
+    summary: '{{title}} · {{total}} min · {{difficulty}}'
+    thumbnail: image
+    sortable_fields: [title, total, difficulty]
+    view_filters:
+      - { label: Vegetarian, field: diet, pattern: vegetarian }
+      - { label: Vegan, field: diet, pattern: vegan }
+      - { label: Under 30 minutes, field: total, lt: 30 }
+    view_groups:
+      - { label: Difficulty, field: difficulty }
+    fields:
+      - { name: title, label: Title }
+      - name: image
+        label: Photo
+        widget: image
+        # Uploads become WebP, at most 1600 pixels wide.
+        media_libraries:
+          all:
+            transformations:
+              raster_image: { format: webp, quality: 80, width: 1600 }
+      - { name: summary, label: Summary, widget: text, maxlength: 160 }
+      - name: prep
+        label: Preparation
+        widget: number
+        min: 0
+        step: 5
+        after_input: min
+      - name: cook
+        label: Cooking
+        widget: number
+        min: 0
+        step: 5
+        after_input: min
+      - name: total
+        label: Total time
+        widget: compute
+        value_type: int
+        value: '{{fields.prep}} + {{fields.cook}}'
+      - { name: servings, label: Servings, widget: number, min: 1, max: 12, default: 4 }
+      - name: difficulty
+        label: Difficulty
+        widget: select
+        options: [easy, medium, hard]
+        default: easy
+      - name: diet
+        label: Diet
+        widget: select
+        multiple: true
+        required: false
+        options: [vegetarian, vegan, gluten-free, dairy-free]
+      - name: ingredients
+        label: Ingredients
+        label_singular: Ingredient
+        widget: list
+        allow_duplicate: false
+        summary: '{{fields.amount}} {{fields.item}}'
+        fields:
+          - { name: amount, label: Amount, required: false }
+          - { name: item, label: Ingredient }
+      # A list of one field: saved as a list of strings.
+      - name: steps
+        label: Steps
+        label_singular: Step
+        widget: list
+        field: { name: step, label: Step, widget: text }
+      - name: nutrition
+        label: Nutrition per serving
+        widget: object
+        required: false
+        collapsed: true
+        summary: '{{fields.kcal}} kcal'
+        fields:
+          - { name: kcal, label: Energy, widget: number, after_input: kcal }
+          - { name: protein, label: Protein, widget: number, value_type: float, after_input: g }
+          - { name: carbs, label: Carbohydrates, widget: number, value_type: float, after_input: g }
+          - { name: fat, label: Fat, widget: number, value_type: float, after_input: g }
+      - { name: body, label: Notes, widget: richtext, required: false }

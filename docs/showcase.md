@@ -8,9 +8,12 @@ feature can be opened and tried in the editor.
 as a generic page, with no component of its own: a list at `/<collection>/` and every field of an
 entry at `/<collection>/<id>/` (see [Sites](guidelines/sites.md#showcase-views)).
 
-**Where:** [`cms/showcase.yml`](../cms/showcase.yml), loaded by every site's
-`/admin/index.html` after `cms/config.yml`. Sveltia deep-merges the two and adds the lists
-together, so these collections come after Posts. The content is under `content/`.
+**Where:** [`cms/showcase/`](../cms/showcase/), one file per collection, in a folder per group
+of the sidebar: `publishing/`, `store/`, `documentation/`, `more/`, `singletons/`, plus the
+languages (`i18n.yml`), the field gallery and the asset collections. Every site's
+`/admin/index.html` loads them one by one after `cms/config.yml`; Sveltia deep-merges the files and
+adds the lists together, so the order of the links is the order in the sidebar, after Posts. The
+content is under `content/`.
 
 ## Collections and what each one shows
 

@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Files that aren't part of any collection, listed on their own in the sidebar: the site settings.
+
+singletons:
+  - name: settings
+    label: Site settings
+    icon: settings
+    file: content/settings/site.yml
+    fields:
+      - { name: title, label: Site title }
+      - { name: tagline, label: Tagline, required: false }
+      - { name: logo, label: Logo, widget: image, required: false }
+      - name: theme
+        label: Theme
+        widget: object
+        fields:
+          - { name: primary, label: Primary colour, widget: color }
+          - { name: accent, label: Accent colour, widget: color }
+          - name: mode
+            label: Colour scheme
+            widget: select
+            options: [light, dark, auto]
+            default: auto
+      - name: social
+        label: Social accounts
+        label_singular: Account
+        widget: keyvalue
+        key_label: Network
+        value_label: URL
+        required: false
+      - name: maintenance
+        label: Maintenance mode
+        widget: boolean
+        default: false
+        hint: Shows a notice on every page.
+      - name: head
+        label: Extra HTML in <head>
+        widget: code
+        default_language: html
+        output_code_only: true
+        required: false

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The interface strings, after a divider.
+
+singletons:
+  - divider: true
+
+  # The site's interface strings, one JSON file per language. The keys are kept the same in every
+  # language and edited in English only; the values are translated.
+  # The `language` field is a workaround: Sveltia 5.7.5 doesn't count `i18n: duplicate_keys` as
+  # translatable, and rejects a file whose only field uses it. With it, the strings could be saved
+  # at the top level of the file (`root: true`), which needs the field to be the only one.
+  - name: strings
+    label: Interface strings
+    icon: translate
+    file: content/i18n/{{locale}}.json
+    i18n: true
+    fields:
+      - { name: language, label: Language name, hint: In the language itself., i18n: true }
+      - name: strings
+        label: Strings
+        widget: keyvalue
+        i18n: duplicate_keys
+        key_label: Key
+        value_label: Text

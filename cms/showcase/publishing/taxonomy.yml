@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The blog's categories.
+
+collections:
+  # A file collection: one file per item, each with its own fields.
+  - name: taxonomy
+    label: Taxonomy
+    description: Categories and tags shared by the blog.
+    icon: sell
+    files:
+      - name: categories
+        label: Blog categories
+        icon: category
+        file: content/taxonomy/categories.yml
+        fields:
+          - name: categories
+            label: Categories
+            label_singular: Category
+            widget: list
+            collapsed: true
+            summary: '{{fields.name}} ({{fields.slug}})'
+            fields:
+              - { name: name, label: Name }
+              - name: slug
+                label: Slug
+                pattern: ['^[a-z0-9-]+$', 'Lowercase letters, digits and hyphens only']
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: color, label: Colour, widget: color, required: false }

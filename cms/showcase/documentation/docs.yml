@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The docs. It opens the Documentation group, so the divider before it is here.
+
+collections:
+  # ---------------------------------------------------------------------------------------------
+  # Documentation: nested pages, a changelog in TOML front matter, an FAQ in one JSON file
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: docs
+    label: Docs
+    label_singular: Page
+    description: Pages in a folder tree, each one an index.md in its own folder.
+    icon: menu_book
+    folder: content/docs
+    nested:
+      depth: 3
+      summary: '{{title}}'
+    # The path editor: an entry's folder can be renamed or moved in the tree.
+    meta:
+      path:
+        index_file: index
+    summary: '{{title}} · {{description | truncate(50)}}'
+    sortable_fields:
+      - { field: weight, default_sort: asc }
+      - title
+    view_filters:
+      - { label: Needs review, field: reviewed, eq: false }
+    fields:
+      - { name: title, label: Title }
+      - { name: description, label: Description, widget: text, maxlength: 160 }
+      - name: sidebar_label
+        label: Sidebar label
+        required: false
+        hint: Shorter than the title, if it needs to be.
+      - name: weight
+        label: Order in the sidebar
+        widget: number
+        default: 10
+        step: 10
+        hint: Lower first.
+      - { name: toc, label: Table of contents, widget: boolean, default: true }
+      - { name: reviewed, label: Reviewed, widget: boolean, default: false }
+      - name: source
+        label: Source
+        type: url
+        required: false
+        hint: The page on sveltiacms.app this one summarises.
+      - name: body
+        label: Body
+        widget: richtext
+        editor_components: [code-block, image, table, hr]
+        buttons:
+          - bold
+          - italic
+          - strikethrough
+          - code
+          - link
+          - heading-two
+          - heading-three
+          - quote
+          - bulleted-list
+          - numbered-list
+          - task-list
+      - name: last_modified
+        label: Last modified
+        widget: datetime
+        auto_now: true
+        required: false

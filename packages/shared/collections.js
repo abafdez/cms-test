@@ -1,4 +1,4 @@
-// The showcase collections (cms/showcase.yml), as the sites list and route them: where each one's
+// The showcase collections (cms/showcase/), as the sites list and route them: where each one's
 // files are, and how an entry gets its id and its title. The sites render every entry the same
 // way, as data; nothing here knows a collection's fields.
 
@@ -144,7 +144,7 @@ export function entryTitle(data, id) {
 export const inView = (collection, data) =>
 	!collection.filter || data?.[collection.filter.field] === collection.filter.value;
 
-/** The content languages, as in `cms/showcase.yml`. The first is the default. */
+/** The content languages, as in `cms/showcase/i18n.yml`. The first is the default. */
 export const locales = ['en', 'es'];
 export const defaultLocale = locales[0];
 

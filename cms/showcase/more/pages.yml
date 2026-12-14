@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The site's pages.
+
+collections:
+  # A file collection whose files are translated, one folder per language: the {{locale}} in
+  # each path says where.
+  - name: pages
+    label: Pages
+    description: The site's own pages. Home is built from sections.
+    icon: web
+    i18n: true
+    files:
+      - name: home
+        label: Home
+        icon: home
+        file: content/pages/{{locale}}/home.md
+        i18n: true
+        fields:
+          - { name: title, label: Title, i18n: true }
+          - name: hero
+            label: Hero
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Heading, i18n: true }
+              - { name: text, label: Text, widget: text, i18n: true }
+              - { name: image, label: Image, widget: image, required: false, i18n: duplicate }
+          # A page builder: each section is one of these types, in any order.
+          - name: sections
+            label: Sections
+            label_singular: Section
+            widget: list
+            i18n: true
+            collapsed: true
+            types:
+              - name: features
+                label: Features
+                description: A grid of short points with icons.
+                summary: 'Features: {{fields.heading}}'
+                fields:
+                  - { name: heading, label: Heading }
+                  - name: items
+                    label: Items
+                    label_singular: Item
+                    widget: list
+                    max: 6
+                    summary: '{{fields.title}}'
+                    fields:
+                      - { name: icon, label: Icon, hint: 'A Material Symbols name, like `bolt`.' }
+                      - { name: title, label: Title }
+                      - { name: text, label: Text, widget: text }
+              - name: quote
+                label: Quote
+                description: A testimonial.
+                summary: 'Quote: {{fields.author}}'
+                fields:
+                  - { name: text, label: Quote, widget: text }
+                  - { name: author, label: Who said it }
+              - name: cta
+                label: Call to action
+                description: A heading and a button.
+                summary: 'Call to action: {{fields.label}}'
+                fields:
+                  - { name: heading, label: Heading }
+                  - { name: label, label: Button label }
+                  - { name: url, label: Link }
+                  - name: style
+                    label: Style
+                    widget: select
+                    options: [primary, secondary]
+                    default: primary
+              - name: latest
+                label: Latest posts
+                description: The newest blog posts, filled in by the site.
+                summary: 'Latest posts ({{fields.count}})'
+                fields:
+                  - { name: count, label: How many, widget: number, min: 1, max: 6, default: 3 }
+      - name: about
+        label: About
+        icon: info
+        file: content/pages/{{locale}}/about.md
+        i18n: true
+        fields:
+          - { name: title, label: Title, i18n: true }
+          - { name: body, label: Body, widget: richtext, i18n: true }
+      - name: contact
+        label: Contact
+        icon: mail
+        file: content/pages/contact.yml
+        editor: { preview: false }
+        fields:
+          - { name: email, label: Email, type: email }
+          - { name: phone, label: Phone, required: false }
+          - { name: address, label: Address, widget: text }
+          - name: location
+            label: On the map
+            widget: map
+            zoom: 14
+            center: [-3.70379, 40.41678]
+          - name: hours
+            label: Opening hours
+            label_singular: Day
+            widget: list
+            summary: '{{fields.day}}: {{fields.opens}}–{{fields.closes}}'
+            fields:
+              - name: day
+                label: Day
+                widget: select
+                options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+              - { name: opens, label: Opens, widget: datetime, type: time }
+              - { name: closes, label: Closes, widget: datetime, type: time }
+      - name: imprint
+        label: Imprint (read-only)
+        icon: gavel
+        file: content/pages/imprint.md
+        readonly: true
+        fields:
+          - { name: title, label: Title }
+          - { name: body, label: Body, widget: richtext }

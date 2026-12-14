@@ -5,10 +5,39 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex" />
 		<title>CMS · Kitchen sink · Astro + Svelte</title>
-		<!-- Three config files, merged by Sveltia: the shared one (a symlink to cms/config.yml),
-		     the showcase collections (a symlink to cms/showcase.yml) and this site's own. -->
+		<!-- The config files, merged by Sveltia in this order, lists added together: the shared one
+		     (a symlink to cms/config.yml), the showcase, one file per collection (showcase/ is a
+		     symlink to cms/showcase/; the order here is the order in the sidebar), and this site's
+		     own. -->
 		<link href="config.yml" type="application/yaml" rel="cms-config-url" />
-		<link href="showcase.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/i18n.yml" type="application/yaml" rel="cms-config-url" />
+		<!-- Publishing -->
+		<link href="showcase/publishing/blog.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/publishing/authors.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/publishing/taxonomy.yml" type="application/yaml" rel="cms-config-url" />
+		<!-- Store -->
+		<link href="showcase/store/products.yml" type="application/yaml" rel="cms-config-url" />
+		<link
+			href="showcase/store/product-categories.yml"
+			type="application/yaml"
+			rel="cms-config-url"
+		/>
+		<link href="showcase/store/orders.yml" type="application/yaml" rel="cms-config-url" />
+		<!-- Documentation -->
+		<link href="showcase/documentation/docs.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/documentation/releases.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/documentation/faq.yml" type="application/yaml" rel="cms-config-url" />
+		<!-- Events, recipes, pages -->
+		<link href="showcase/more/events.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/more/recipes.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/more/pages.yml" type="application/yaml" rel="cms-config-url" />
+		<!-- Field gallery -->
+		<link href="showcase/fields.yml" type="application/yaml" rel="cms-config-url" />
+		<!-- Singletons and asset collections -->
+		<link href="showcase/singletons/settings.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/singletons/navigation.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/singletons/strings.yml" type="application/yaml" rel="cms-config-url" />
+		<link href="showcase/asset-collections.yml" type="application/yaml" rel="cms-config-url" />
 		<link href="site.yml" type="application/yaml" rel="cms-config-url" />
 		<!-- Sveltia CMS as it ships, the latest release, no code of ours. -->
 		<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>

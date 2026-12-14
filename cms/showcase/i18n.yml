@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The showcase's languages, for every collection in this folder.
+
+# Two content languages. Only the collections and fields that opt in are translated (`i18n:
+# true` on the collection, then on each field); Posts doesn't.
+i18n:
+  structure: multiple_files
+  locales: [en, es]
+  default_locale: en

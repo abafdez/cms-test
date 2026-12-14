@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The blog's authors.
+
+collections:
+  - name: authors
+    label: Authors
+    label_singular: Author
+    description: People who write the blog. One YAML file each, every language in it.
+    icon: group
+    folder: content/authors
+    format: yml
+    identifier_field: name
+    slug: '{{name}}'
+    # Every language in one file: en: {…}, es: {…}.
+    i18n:
+      structure: single_file
+    media_folder: /content/uploads/authors
+    public_folder: /uploads/authors
+    summary: '{{name}} · {{role | upper}}'
+    thumbnail: avatar
+    sortable_fields: [name, joined]
+    view_filters:
+      - { label: Active, field: active, eq: true }
+      - { label: Former, field: active, eq: false }
+    table_columns: [name, role, email, joined, active]
+    fields:
+      - { name: name, label: Name, unique: true }
+      - name: id
+        label: ID
+        widget: uuid
+        prefix: author-
+        use_b32_encoding: true
+        hint: Generated once; never changes.
+      - { name: avatar, label: Avatar, widget: image, required: false }
+      - name: role
+        label: Role
+        widget: select
+        options:
+          - { label: Maintainer, value: maintainer }
+          - { label: Writer, value: writer }
+          - { label: Translator, value: translator }
+        default: writer
+      - name: email
+        label: Email
+        type: email
+        required: false
+        unique: true
+      - { name: website, label: Website, type: url, required: false }
+      - name: bio
+        label: Bio
+        widget: text
+        i18n: true
+        minlength: 20
+        maxlength: 280
+      - name: links
+        label: Links
+        label_singular: Link
+        widget: list
+        required: false
+        collapsed: auto
+        summary: '{{fields.platform}}: {{fields.url}}'
+        fields:
+          - name: platform
+            label: Platform
+            widget: select
+            options: [GitHub, Mastodon, Bluesky, LinkedIn, Other]
+          - { name: url, label: URL, type: url }
+      - name: languages
+        label: Writes in
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: English, value: en }
+          - { label: Spanish, value: es }
+          - { label: Japanese, value: ja }
+        dropdown_threshold: 3
+      - { name: accent, label: Accent colour, widget: color, allowInput: true, required: false }
+      - { name: joined, label: Joined, widget: datetime, type: date, format: YYYY-MM-DD }
+      - name: active
+        label: Status
+        widget: boolean
+        default: true
+        before_input: Former
+        after_input: Active

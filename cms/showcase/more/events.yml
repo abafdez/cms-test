@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The events. It opens the last group, so the divider before it is here.
+
+collections:
+  # ---------------------------------------------------------------------------------------------
+  # Everything else: events in TOML, recipes as page bundles, pages built from sections
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: events
+    label: Events
+    label_singular: Event
+    description: Meetups and talks, one TOML file each, with a map. Fictional.
+    icon: event
+    folder: content/events
+    format: toml
+    # The section's own page, _index.toml, listed with the events but with its own fields.
+    index_file:
+      name: _index
+      label: Events page
+      icon: home
+      fields:
+        - { name: title, label: Title }
+        - { name: intro, label: Introduction, widget: text }
+    summary: "{{title}} · {{starts | date('D MMM YYYY, HH:mm')}} · {{venue.city | default('online')}}"
+    sortable_fields:
+      - { field: starts, default_sort: asc }
+      - title
+    # The comparisons are worked out when the list is shown, so they keep working.
+    view_filters:
+      filters:
+        - { name: upcoming, label: Upcoming, field: starts, gte: '{{now}}' }
+        - { name: past, label: Past, field: starts, lt: '{{now}}' }
+        - { name: online, label: Online, field: online, eq: true }
+      default: upcoming
+    view_groups:
+      - { label: Year, field: starts, pattern: '^\d{4}' }
+      - { label: Kind, field: kind }
+    fields:
+      - { name: title, label: Title }
+      - name: kind
+        label: Kind
+        widget: select
+        options: [Meetup, Talk, Workshop]
+      # Typed in Madrid time; stored with its offset, like 2027-01-21T18:30:00+01:00.
+      - name: starts
+        label: Starts
+        widget: datetime
+        input_timezone: Europe/Madrid
+        step: 900
+      - name: ends
+        label: Ends
+        widget: datetime
+        input_timezone: Europe/Madrid
+        step: 900
+        required: false
+      - name: online
+        label: Online
+        widget: boolean
+        default: false
+      - name: venue
+        label: Venue
+        widget: object
+        required: false
+        collapsed: auto
+        summary: '{{fields.name}}, {{fields.city}}'
+        fields:
+          - { name: name, label: Name }
+          - { name: city, label: City }
+          - name: location
+            label: Location
+            widget: map
+            decimals: 5
+            center: [-3.70379, 40.41678]
+            zoom: 5
+      - name: route
+        label: Walking route
+        widget: map
+        type: LineString
+        required: false
+        hint: For a walk between venues; draw it on the map.
+      - { name: url, label: Sign-up page, type: url, required: false }
+      - name: price
+        label: Price
+        widget: number
+        value_type: float
+        min: 0
+        default: 0
+        after_input: € (0 is free)
+      - { name: capacity, label: Capacity, widget: number, min: 1, required: false }
+      - { name: description, label: Description, widget: text }

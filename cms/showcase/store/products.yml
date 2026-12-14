@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The products, and the Featured view of them. They share this file because Featured reuses the
+# product fields through a YAML anchor, and an anchor only reaches within its own file. It opens
+# the Store group, so the divider before it is here.
+
+collections:
+  # ---------------------------------------------------------------------------------------------
+  # Store: products in JSON, categories in a single file, orders with computed totals
+  # ---------------------------------------------------------------------------------------------
+  - divider: true
+
+  - name: products
+    label: Products
+    label_singular: Product
+    description: The shop's catalogue, one JSON file per product. Drag to reorder.
+    icon: storefront
+    folder: content/store/products
+    format: json
+    media_folder: /content/store/images
+    public_folder: /store/images
+    # Drag-and-drop order, saved as a number in each file.
+    reorder: { key: order }
+    summary: '{{title}} · {{sku}}'
+    thumbnail: images
+    sortable_fields: [title, price, stock]
+    view_filters:
+      - { label: In stock, field: stock, gt: 0 }
+      - { label: Out of stock, field: stock, eq: 0 }
+      - { label: On sale, field: sale_price, empty: false }
+    view_groups:
+      - { label: Category, field: category }
+    table_columns: [title, sku, price, sale_price, stock, category, featured]
+    bulk_edit:
+      fields: [price, sale_price, stock, featured]
+    fields: &product_fields
+      - { name: title, label: Title }
+      - name: sku
+        label: SKU
+        pattern:
+          ['^[A-Z]{3}-\d{4}$', 'Three capital letters, a hyphen and four digits, like MUG-0001']
+        unique: true
+      - name: number
+        label: Product number
+        widget: number
+        auto_increment: true
+      - name: category
+        label: Category
+        widget: relation
+        collection: product_categories
+        # The categories are stored in one file, so the relation stores a field, not a slug.
+        value_field: slug
+        display_fields: [name]
+      - name: price
+        label: Price
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+        before_input: €
+      - name: sale_price
+        label: Sale price
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+        before_input: €
+        required: false
+        hint: Leave empty when the product isn't on sale.
+      # Saved, never shown: the discount, worked out from the two prices.
+      - name: discount
+        label: Discount (%)
+        widget: compute
+        value_type: int
+        value: 'round((1 - {{fields.sale_price}} / {{fields.price}}) * 100)'
+      - { name: stock, label: Stock, widget: number, min: 0, default: 0, after_input: units }
+      - { name: featured, label: Featured, widget: boolean, required: false }
+      - name: images
+        label: Images
+        widget: image
+        multiple: true
+        min: 1
+        max: 4
+      - name: description
+        label: Description
+        widget: richtext
+        minimal: true
+        buttons: [bold, italic, link, bulleted-list]
+        editor_components: []
+      - name: specs
+        label: Specifications
+        label_singular: Specification
+        widget: keyvalue
+        key_label: Property
+        value_label: Value
+        required: false
+      - name: variants
+        label: Variants
+        label_singular: Variant
+        widget: list
+        required: false
+        collapsed: auto
+        minimize_collapsed: auto
+        summary: '{{fields.name}} · {{fields.stock}} left'
+        fields:
+          - { name: name, label: Name }
+          - { name: color, label: Colour, widget: color, required: false }
+          - name: sku
+            label: SKU
+            pattern:
+              ['^[A-Z]{3}-\d{4}-[A-Z0-9]+$', 'The product SKU plus a suffix, like MUG-0001-BLK']
+          - { name: stock, label: Stock, widget: number, min: 0, default: 0 }
+
+  # The same folder again, filtered and read-only: a view, not a second copy. It reuses the
+  # product fields through the YAML anchor above.
+  - name: featured_products
+    label: Featured products
+    label_singular: Featured product
+    description: Read-only view of the products marked Featured.
+    icon: star
+    folder: content/store/products
+    format: json
+    filter: { field: featured, value: true }
+    readonly: true
+    summary: '{{title}} · €{{price}}'
+    fields: *product_fields

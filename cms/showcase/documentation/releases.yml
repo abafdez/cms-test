@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The release notes.
+
+collections:
+  - name: releases
+    label: Releases
+    label_singular: Release
+    description: The changelog. TOML front matter between +++ lines.
+    icon: new_releases
+    folder: content/releases
+    format: toml-frontmatter
+    frontmatter_delimiter: '+++'
+    extension: md
+    identifier_field: version
+    slug: 'v{{version}}'
+    summary: "v{{version}} · {{date | date('D MMM YYYY')}} · {{kind}}"
+    sortable_fields:
+      - { field: date, default_sort: desc }
+      - version
+    view_groups:
+      - { label: Minor version, field: version, pattern: '^\d+\.\d+' }
+      - { label: Kind, field: kind }
+    fields:
+      - name: version
+        label: Version
+        pattern: ['^\d+\.\d+\.\d+$', 'A semantic version, like 5.7.5']
+        unique: true
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - name: kind
+        label: Kind
+        widget: select
+        options: [major, minor, patch]
+        default: patch
+      - { name: link, label: Release notes, type: url }
+      - name: highlights
+        label: Highlights
+        label_singular: Highlight
+        widget: list
+        required: false
+        field: { name: highlight, label: Highlight, widget: string }
+      # `markdown` is the older name of `richtext`; both work.
+      - { name: body, label: Notes, widget: markdown, required: false }

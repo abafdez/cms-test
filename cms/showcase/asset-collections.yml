@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Folders of files, browsed in the Asset Library on their own.
+
+asset_collections:
+  - name: brand
+    label: Brand assets
+    icon: palette
+    media_folder: content/brand
+    public_folder: /brand
+  - name: product_images
+    label: Product images
+    icon: photo_library
+    media_folder: content/store/images
+    public_folder: /store/images
