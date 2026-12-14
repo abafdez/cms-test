@@ -5,16 +5,13 @@ en:
   role: translator
   email: ines@example.com
   website: https://example.com/ines
-  bio: Translated the blog into Spanish and French until 2026, and reviewed the field labels in both.
+  bio: Translated the blog into Spanish until 2026, and reviewed the Spanish field labels.
   links: []
   languages:
     - es
-    - fr
     - en
   accent: '#6b4fa3'
   joined: 2025-05-20
   active: false
 es:
-  bio: Tradujo el blog al español y al francés hasta 2026, y revisó las etiquetas de los campos en ambos idiomas.
-fr:
-  bio: A traduit le blog en espagnol et en français jusqu’en 2026, et relu les libellés des champs dans les deux langues.
+  bio: Tradujo el blog al español hasta 2026, y revisó las etiquetas de los campos en español.

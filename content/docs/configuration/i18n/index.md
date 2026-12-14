@@ -29,7 +29,7 @@ A level left out is reported as a configuration error when the CMS starts.
 | Structure | Files |
 | --- | --- |
 | `single_file` | Every language in one file |
-| `multiple_files` | One file per language, side by side: `hello.en.md`, `hello.fr.md` |
+| `multiple_files` | One file per language, side by side: `hello.en.md`, `hello.es.md` |
 | `multiple_folders` | One folder per language inside the collection |
 | `multiple_root_folders` | One folder per language at the top of the content |
 

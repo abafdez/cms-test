@@ -13,7 +13,7 @@ summary: Twenty field types, from a single line of text to a map. Where to try e
 updated: ''
 ---
 
-_A draft, in English only: the Spanish and French versions haven't been written yet._
+_A draft, in English only: the Spanish version hasn't been written yet._
 
 Sveltia CMS has twenty built-in field types. The configuration still calls them `widget`, for compatibility with Netlify CMS.
 

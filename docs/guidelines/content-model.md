@@ -53,7 +53,7 @@ is plain data that every site can render its own way, and editors can reorder th
 
 ## Languages
 
-The site lists `en`, `es` and `fr`, English by default. Pick the structure by who reads the files:
+The site lists `en` and `es`, English by default. Pick the structure by who reads the files:
 
 | Structure                                   | Files                              | Use it when                                    |
 | ------------------------------------------- | ---------------------------------- | ---------------------------------------------- |

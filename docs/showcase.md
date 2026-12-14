@@ -33,7 +33,7 @@ together, so these collections come after Posts. The content is under `content/`
 | Singletons         | `content/settings/`, `content/i18n/<locale>.json`          | `singletons` with a divider, `code` with `output_code_only`, nested lists, `keyvalue` with `i18n: duplicate_keys`, a relation into a singleton (`_singletons`)                                                                               |
 | Asset collections  | `content/brand/`, `content/store/images/`                  | `asset_collections`                                                                                                                                                                                                                          |
 
-Global options added: `i18n` (English, Spanish and French, `initial_locales: [en, es]`), dividers
+Global options added: `i18n` (English and Spanish), dividers
 in the collection list. Posts doesn't opt into i18n, so it behaves as before.
 
 The content is made up, except the docs and the releases, which summarise
@@ -52,6 +52,8 @@ Options that need something this repository doesn't have:
 - Cloud media storage (Cloudinary, ImageKit, Uploadcare, S3, Azure) and stock photos: they need
   accounts and keys.
 - `ai_providers` and machine translation: they need an API key.
+- `initial_locales`: with only English and Spanish, every new entry starts in both anyway. French
+  was dropped on purpose.
 - Global options that would change how Posts is saved: `output`, `slug`,
   `media_libraries.default.config` (asset metadata), `editor`.
 - The JavaScript API (custom fields, previews, editor components), on purpose: see the baseline

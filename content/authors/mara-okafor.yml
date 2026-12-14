@@ -13,11 +13,8 @@ en:
       url: https://mastodon.social/@example_mara
   languages:
     - en
-    - fr
   accent: '#ff3e00'
   joined: 2025-03-14
   active: true
 es:
   bio: Cuida de este banco de pruebas y de su modelo de contenido. Ha migrado tres sitios de Decap CMS a Sveltia CMS y ha documentado cada paso.
-fr:
-  bio: S’occupe de ce banc d’essai et de son modèle de contenu. A migré trois sites de Decap CMS vers Sveltia CMS en notant chaque étape.

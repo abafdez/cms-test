@@ -77,6 +77,6 @@ three sites).
 ## Docs
 
 `docs/` is committed and public, in English (so are the sample posts; the showcase blog, FAQ,
-pages and strings also have Spanish and French translations, to show i18n). One file per concept or
+pages and strings also have Spanish translations, to show i18n; no French). One file per concept or
 experiment: the question, its status, the date and versions measured, and where it can be seen. Nothing private: no local paths, names or
 email addresses, no links to the workspace's `notes/`.

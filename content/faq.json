@@ -9,11 +9,6 @@
       "question": "¿Necesito un servidor o una base de datos?",
       "answer": "No. El CMS es un único script que se ejecuta en el navegador, y el contenido son archivos de tu repositorio Git.",
       "topic": "General"
-    },
-    "fr": {
-      "question": "Faut-il un serveur ou une base de données ?",
-      "answer": "Non. Le CMS est un seul script qui tourne dans le navigateur, et le contenu, ce sont les fichiers de votre dépôt Git.",
-      "topic": "General"
     }
   },
   {

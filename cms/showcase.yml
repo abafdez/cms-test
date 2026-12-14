@@ -9,14 +9,12 @@
 # YAML anchors (&name, *name, <<: *name) are plain YAML, which Sveltia resolves: they keep the
 # repeated field definitions in one place.
 
-# Three content languages. Only the collections and fields that opt in are translated (`i18n:
-# true` on the collection, then on each field); Posts doesn't. A new entry starts with English and
-# Spanish; French can be switched on per entry.
+# Two content languages. Only the collections and fields that opt in are translated (`i18n:
+# true` on the collection, then on each field); Posts doesn't.
 i18n:
   structure: multiple_files
-  locales: [en, es, fr]
+  locales: [en, es]
   default_locale: en
-  initial_locales: [en, es]
 
 collections:
   # ---------------------------------------------------------------------------------------------
@@ -27,7 +25,7 @@ collections:
   - name: blog
     label: Blog
     label_singular: Blog post
-    description: News, in English, Spanish and French. One Markdown file per language.
+    description: News, in English and Spanish. One Markdown file per language.
     icon: newspaper
     folder: content/blog
     # A subfolder per year, from the date the entry was created.
@@ -36,7 +34,7 @@ collections:
       template: '{{title}}'
       editable: [create]
       hint: The file name. It can't be changed once the post is saved.
-    i18n: true # inherits multiple_files: hello.en.md, hello.es.md, hello.fr.md
+    i18n: true # inherits multiple_files: hello.en.md, hello.es.md
     media_folder: /content/uploads/blog
     public_folder: /uploads/blog
     summary: "{{title}} · {{date | date('D MMM YYYY')}} · {{locales}}"
@@ -65,7 +63,7 @@ collections:
     fields:
       - name: title
         label: Title
-        label_localized: { es: Título, fr: Titre }
+        label_localized: { es: Título }
         i18n: true
         maxlength: 90
       - name: date
@@ -206,7 +204,6 @@ collections:
         options:
           - { label: English, value: en }
           - { label: Spanish, value: es }
-          - { label: French, value: fr }
           - { label: Japanese, value: ja }
         dropdown_threshold: 3
       - { name: accent, label: Accent colour, widget: color, allowInput: true, required: false }

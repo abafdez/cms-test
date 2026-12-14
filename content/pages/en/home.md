@@ -9,7 +9,7 @@ sections:
     heading: What's inside
     items:
       - icon: translate
-        title: Three languages
+        title: Two languages
         text: The blog, the FAQ and these pages are translated side by side.
       - icon: storefront
         title: A shop
