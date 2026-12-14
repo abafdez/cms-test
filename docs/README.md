@@ -12,6 +12,12 @@ is one question, measured in the kitchen sinks, with what we found.
 - [Blocks](field-layout/blocks.md): components in the body or in the front matter, how far Sveltia
   goes unchanged, and that blocks should be reorderable.
 
+## Guidelines
+
+- [Guidelines](guidelines/README.md): how we configure Sveltia CMS and build the sites around it,
+  from the official documentation and what we measured: configuration, content model, data
+  output, sites and testing.
+
 ## Showcase
 
 - [The showcase collections](showcase.md): collections that use every option Sveltia ships, which

@@ -1,7 +1,7 @@
 title = "Talk: a CMS that is only a script"
 kind = "Talk"
-starts = "2027-02-06T15:00:00+01:00"
-ends = "2027-02-06T15:30:00+01:00"
+starts = 2027-02-06T15:00:00+01:00
+ends = 2027-02-06T15:30:00+01:00
 online = false
 price = 0
 description = "Thirty minutes on how a Git-based CMS works without a server."

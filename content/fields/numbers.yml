@@ -6,7 +6,7 @@ switch: true
 datetime: 2026-12-14T09:30
 date: 2026-12-14
 weekly: 2026-12-14
-time: '09:30'
+time: '09:30:00'
 spanish: 14 de diciembre de 2026
 utc: 2026-12-14T08:30Z
 tokyo: 2026-12-14T00:30:00Z

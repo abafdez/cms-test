@@ -6,11 +6,11 @@ address: |-
 location: '{"type":"Point","coordinates":[-3.70779,40.41553]}'
 hours:
   - day: Monday
-    opens: '09:00'
-    closes: '17:00'
+    opens: '09:00:00'
+    closes: '17:00:00'
   - day: Wednesday
-    opens: '09:00'
-    closes: '17:00'
+    opens: '09:00:00'
+    closes: '17:00:00'
   - day: Friday
-    opens: '09:00'
-    closes: '14:00'
+    opens: '09:00:00'
+    closes: '14:00:00'

@@ -22,7 +22,7 @@ css: |-
 | `richtext` | Markdown or HTML |
 | `code` | Code and its language |
 
----
+***
 
 - [x] A task that's done
 - [ ] One that isn't

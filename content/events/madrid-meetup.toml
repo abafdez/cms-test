@@ -1,7 +1,7 @@
 title = "Sveltia CMS meetup, Madrid"
 kind = "Meetup"
-starts = "2027-01-21T18:30:00+01:00"
-ends = "2027-01-21T21:00:00+01:00"
+starts = 2027-01-21T18:30:00+01:00
+ends = 2027-01-21T21:00:00+01:00
 online = false
 url = "https://example.com/events/madrid"
 price = 0

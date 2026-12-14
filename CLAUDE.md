@@ -5,6 +5,9 @@ ideas are written down. `README.md` has the layout and how to run each site; `do
 how a concept or an experiment is written. When working from the workspace, the rules in
 `../CLAUDE.md` apply here too.
 
+Before changing the CMS configuration, the content or how a site reads it, read the matching page
+in `docs/guidelines/`: they hold the conventions and the pitfalls already found.
+
 ## Work in branches
 
 - Every spike, feature, fix or chore gets its own branch, created before the first edit, from

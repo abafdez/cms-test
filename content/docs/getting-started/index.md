@@ -15,6 +15,6 @@ Setting up Sveltia CMS takes four steps:
 3. **Develop.** Try the configuration on your machine, without signing in. See [Working locally](local-workflow/).
 4. **Deploy.** Publish the site as usual; the CMS is served from it, at `/admin/`.
 
----
+***
 
 Community templates exist for Astro, Eleventy, Hugo, Jekyll, Zola and HonoX.

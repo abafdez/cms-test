@@ -1,7 +1,7 @@
 title = "Static sites walk, Barcelona"
 kind = "Meetup"
-starts = "2026-10-10T11:00:00+02:00"
-ends = "2026-10-10T14:00:00+02:00"
+starts = 2026-10-10T11:00:00+02:00
+ends = 2026-10-10T14:00:00+02:00
 online = false
 price = 0
 description = "A walk between two cafés, talking about static sites on the way. Already happened."
