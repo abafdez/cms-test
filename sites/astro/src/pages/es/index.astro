@@ -1,0 +1,39 @@
+---
+// The Spanish home page: the showcase collections that have a Spanish version. The posts and the
+// rest of the showcase are in English only.
+import { collectionsIn, entriesOf } from '../../lib/showcase.js';
+import Base from '../../layouts/Base.astro';
+import { collectionText, useTranslations } from '../../i18n/ui.js';
+import { localeUrl } from '../../lib/showcase.js';
+
+const locale = 'es';
+const t = useTranslations(locale);
+const collections = await Promise.all(
+	collectionsIn(locale).map(async (collection) => ({
+		...collection,
+		...collectionText(collection, locale),
+		count: (await entriesOf(collection)).filter((entry) => entry.translations[locale]).length
+	}))
+);
+---
+
+<Base>
+	<main class="prose">
+		<h1>{t('showcase')}</h1>
+		<nav class="collections">
+			<ul>
+				{collections.map((collection) => (
+					<li>
+						<a href={localeUrl(locale, `${collection.name}/`)}>{collection.label}</a>{' '}
+						{collection.description} <small>{collection.count}</small>
+					</li>
+				))}
+			</ul>
+		</nav>
+		<p>
+			<a href={localeUrl('en')} hreflang="en">
+				{t('rest.default')}
+			</a>
+		</p>
+	</main>
+</Base>

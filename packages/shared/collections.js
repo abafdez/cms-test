@@ -11,6 +11,9 @@
  * @property {string} [file] Its file under content/, for a collection kept in one JSON array.
  * @property {string} [source] Another collection whose entries it shows, filtered.
  * @property {{ field: string, value: unknown }} [filter] Which of them, like the CMS's `filter`.
+ * @property {'files' | 'folders' | 'single'} [i18n] How its translations are stored, if it has
+ *   any: a file per language (`hello.es.md`), a folder per language (`es/hello.md`), or every
+ *   language in one file (`{ en: {…}, es: {…} }`). The CMS's `structure`, as the files show it.
  */
 
 /** @type {ShowcaseCollection[]} In the CMS's order. */
@@ -19,13 +22,15 @@ export const showcase = [
 		name: 'blog',
 		label: 'Blog',
 		description: 'News, one Markdown file per language.',
-		dir: 'blog'
+		dir: 'blog',
+		i18n: 'files'
 	},
 	{
 		name: 'authors',
 		label: 'Authors',
 		description: 'Every language in one YAML file.',
-		dir: 'authors'
+		dir: 'authors',
+		i18n: 'single'
 	},
 	{
 		name: 'taxonomy',
@@ -64,7 +69,8 @@ export const showcase = [
 		name: 'faq',
 		label: 'FAQ',
 		description: 'One JSON array, every language in each item.',
-		file: 'faq.json'
+		file: 'faq.json',
+		i18n: 'single'
 	},
 	{ name: 'events', label: 'Events', description: 'TOML files, with maps.', dir: 'events' },
 	{ name: 'recipes', label: 'Recipes', description: 'Page bundles.', dir: 'recipes' },
@@ -72,7 +78,8 @@ export const showcase = [
 		name: 'pages',
 		label: 'Pages',
 		description: 'A file collection, translated by folder.',
-		dir: 'pages'
+		dir: 'pages',
+		i18n: 'folders'
 	},
 	{ name: 'fields', label: 'Field gallery', description: 'Every field type.', dir: 'fields' },
 	{ name: 'settings', label: 'Site settings', description: 'Singletons.', dir: 'settings' },
@@ -80,7 +87,8 @@ export const showcase = [
 		name: 'strings',
 		label: 'Interface strings',
 		description: 'A singleton, one file per language.',
-		dir: 'i18n'
+		dir: 'i18n',
+		i18n: 'folders'
 	}
 ];
 
@@ -135,3 +143,68 @@ export function entryTitle(data, id) {
  */
 export const inView = (collection, data) =>
 	!collection.filter || data?.[collection.filter.field] === collection.filter.value;
+
+/** The content languages, as in `cms/showcase.yml`. The first is the default. */
+export const locales = ['en', 'es'];
+export const defaultLocale = locales[0];
+
+/**
+ * @template {{ id: string, data: any }} E
+ * @typedef {object} Translation
+ * @property {E} entry The file it comes from, as the site loaded it.
+ * @property {Record<string, any>} data Its fields in this language.
+ */
+
+/**
+ * @template {{ id: string, data: any }} E
+ * @typedef {object} TranslatedEntry
+ * @property {string} key Its id without the language: the same for every translation.
+ * @property {Record<string, Translation<E>>} translations By language; the ones it has.
+ */
+
+const code = locales.join('|');
+const inFileName = new RegExp(`^(?<key>.+)\\.(?<locale>${code})$`);
+const inFolder = new RegExp(`^(?<locale>${code})(?:/(?<key>.+))?$`);
+
+/**
+ * Group a collection's entries by what they translate. A file or a folder per language gives one
+ * entry per language: `2026/hello.en` and `2026/hello.es` become `2026/hello`. A file that holds
+ * every language is split: Sveltia keeps the fields that aren't translated in the default
+ * language only, so each translation starts from those. A file with no language in its path (the
+ * contact page) is in the default language only. A singleton kept as a file per language (the
+ * interface strings) has nothing else in its id, so its key is `index`: it's the collection's page.
+ * @template {{ id: string, data: any }} E
+ * @param {ShowcaseCollection} collection
+ * @param {E[]} entries
+ * @returns {TranslatedEntry<E>[]}
+ */
+export function translate(collection, entries) {
+	/** @type {Map<string, TranslatedEntry<E>>} */
+	const byKey = new Map();
+	/** @type {(key: string, locale: string, entry: E, data: Record<string, any>) => void} */
+	const add = (key, locale, entry, data) => {
+		if (!byKey.has(key)) byKey.set(key, { key, translations: {} });
+		/** @type {TranslatedEntry<E>} */ (byKey.get(key)).translations[locale] = { entry, data };
+	};
+
+	for (const entry of entries) {
+		if (collection.i18n === 'single') {
+			const { id: _, ...languages } = entry.data;
+			for (const locale of locales) {
+				if (!languages[locale]) continue;
+				add(entry.id, locale, entry, { ...languages[defaultLocale], ...languages[locale] });
+			}
+			continue;
+		}
+		const match =
+			collection.i18n === 'files'
+				? entry.id.match(inFileName)
+				: collection.i18n === 'folders'
+					? entry.id.match(inFolder)
+					: null;
+		if (match?.groups) add(match.groups.key ?? 'index', match.groups.locale, entry, entry.data);
+		else add(entry.id, defaultLocale, entry, entry.data);
+	}
+
+	return [...byKey.values()].sort((a, b) => a.key.localeCompare(b.key, 'en', { numeric: true }));
+}

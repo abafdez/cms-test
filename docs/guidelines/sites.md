@@ -76,3 +76,37 @@ are, and how an id and a title are taken from them; a new collection is added th
 - **No JSDoc cast inside a Svelte attribute.** Prettier's Svelte plugin drops the closing
   parenthesis of `href={/** @type {string} */ (value)}` and breaks the component. Convert the
   value instead (`String(value)`), or cast in the script.
+
+## Languages
+
+The showcase is in English and Spanish (`cms/showcase.yml`). The Astro site shows both; the other
+two show every file as its own entry, for now.
+
+**Shared:** `translate()` in `packages/shared/collections.js` groups a collection's files by what
+they translate, from the `i18n` of its entry in the list: `files` (`hello.es.md`), `folders`
+(`es/hello.md`) or `single` (`{ en: {…}, es: {…} }` in one file). It knows nothing of a framework.
+
+- **A single-file entry keeps its untranslated fields in the default language only**: Sveltia
+  writes the others under `es:` and nothing more. The Spanish version is the English fields with
+  the Spanish ones over them.
+- **A file with no language in its path** (the contact page, in a collection translated by folder)
+  is in the default language only.
+- **A singleton kept as a file per language** (the interface strings) has nothing left in its id
+  once the language is taken out: it's the collection's page, like an index file.
+
+**Astro:** its built-in i18n routing, no library.
+
+- `i18n` in `astro.config.mjs`, with `prefixDefaultLocale: false`: English stays at `/blog/…`,
+  Spanish is under `/es/blog/…`. The pages in `src/pages/es/` are the English ones with another
+  locale: each page file is three lines, and the views are `CollectionView.astro` and
+  `EntryView.astro`.
+- `Astro.currentLocale` gives the page's language, for `<html lang>`; `getRelativeLocaleUrl()`
+  builds the addresses.
+- The site's own words are in `src/i18n/ui.js`, a dictionary per language, as in Astro's i18n
+  recipe; a missing word falls back to English. No plurals yet: a library can come later.
+- A Spanish page has only the collections and entries translated into Spanish. A collection's
+  list still shows its untranslated entries, linked to their English page and marked as such.
+  Astro's own `i18n.fallback` isn't used: it covers pages missing from `src/pages/es/`, not
+  entries missing from a collection.
+- Every page with translations links to them, in the header and with `<link rel="alternate"
+hreflang>`.

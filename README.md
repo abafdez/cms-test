@@ -31,6 +31,9 @@ The sites render the posts with their blocks, and every showcase collection with
 list at `/<collection>/` and every field of an entry at `/<collection>/<id>/`, linked from the home
 page. What each collection shows is in [docs/showcase.md](docs/showcase.md).
 
+The Astro site also shows the translated collections in Spanish, under `/es/` (see
+[docs/guidelines/sites.md](docs/guidelines/sites.md#languages)); the other two don't yet.
+
 `uploads` in each site's public folder is a symlink to `content/uploads`.
 
 ## Run a kitchen sink

@@ -1,0 +1,9 @@
+---
+// A showcase entry's page, in Spanish: the entries translated into it. The view is src/components/EntryView.astro.
+import EntryView from '../../../components/EntryView.astro';
+import { entryPaths } from '../../../lib/showcase.js';
+
+export const getStaticPaths = () => entryPaths('es');
+---
+
+<EntryView {...Astro.props} />

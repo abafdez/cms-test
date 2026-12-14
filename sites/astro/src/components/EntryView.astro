@@ -1,0 +1,57 @@
+---
+// A showcase entry in one language: its fields in that language, as saved, then its Markdown body,
+// if it has one, and links to its other translations.
+import { entryTitle } from '@cms-test/shared/collections.js';
+import { render } from 'astro:content';
+import Data from './Data.astro';
+import Base from '../layouts/Base.astro';
+import { collectionText, useTranslations } from '../i18n/ui.js';
+import { entryUrls, localeUrl } from '../lib/showcase.js';
+
+/**
+ * @type {{
+ *   collection: import('@cms-test/shared/collections.js').ShowcaseCollection,
+ *   locale: string,
+ *   entry: import('@cms-test/shared/collections.js').TranslatedEntry<any>
+ * }}
+ */
+const { collection, locale, entry } = Astro.props;
+const t = useTranslations(locale);
+const { label } = collectionText(collection, locale);
+const translation = entry.translations[locale];
+const title = entryTitle(translation.data, entry.key);
+// A single-file collection's items have no id in the file: the loader numbered them.
+const { id: _, ...saved } = translation.data;
+const data = collection.file ? saved : translation.data;
+const Content = translation.entry.rendered ? (await render(translation.entry)).Content : null;
+const urls = entryUrls(collection, entry);
+const others = Object.keys(urls).filter((l) => l !== locale);
+---
+
+<Base title={title} translations={urls}>
+	<article class="prose">
+		<p class="date">
+			<a href={localeUrl(locale, `${collection.name}/`)}>{label}</a> · {translation.entry.id}
+		</p>
+		<h1>{title}</h1>
+		{others.length > 0 && (
+			<p>
+				{t('also.in')}:{' '}
+				{others.map((l, i) => (
+					<>
+						{i > 0 && ', '}
+						<a href={urls[l]} hreflang={l} lang={l}>
+							{useTranslations(l)('lang.name')}
+						</a>
+					</>
+				))}
+			</p>
+		)}
+		<Data value={data} />
+		{Content && (
+			<section class="body">
+				<Content />
+			</section>
+		)}
+	</article>
+</Base>

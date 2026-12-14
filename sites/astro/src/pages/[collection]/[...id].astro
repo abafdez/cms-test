@@ -1,46 +1,9 @@
 ---
-// A showcase entry: its data as saved, then its Markdown body, if it has one. A collection's
-// index file is on the collection's page instead.
-import { entryTitle, inView, isIndex, showcase } from '@cms-test/shared/collections.js';
-import { getCollection, render } from 'astro:content';
-import Data from '../../components/Data.astro';
-import Base from '../../layouts/Base.astro';
+// A showcase entry's page. The view is src/components/EntryView.astro.
+import EntryView from '../../components/EntryView.astro';
+import { entryPaths } from '../../lib/showcase.js';
 
-export async function getStaticPaths() {
-	const paths = [];
-	for (const collection of showcase) {
-		const entries = await getCollection(/** @type {any} */ (collection.source ?? collection.name));
-		for (const entry of entries.filter(
-			(entry) => inView(collection, entry.data) && !isIndex(entry.id)
-		)) {
-			paths.push({
-				params: { collection: collection.name, id: entry.id },
-				props: { collection, entry }
-			});
-		}
-	}
-	return paths;
-}
-
-const { collection, entry } = Astro.props;
-const title = entryTitle(entry.data, entry.id);
-// A single-file collection's items have no id in the file: the loader numbered them.
-const { id: _, ...saved } = entry.data;
-const data = collection.file ? saved : entry.data;
-const Content = entry.rendered ? (await render(entry)).Content : null;
+export const getStaticPaths = () => entryPaths('en');
 ---
 
-<Base title={title}>
-	<article class="prose">
-		<p class="date">
-			<a href={`/${collection.name}/`}>{collection.label}</a> · {entry.id}
-		</p>
-		<h1>{title}</h1>
-		<Data value={data} />
-		{Content && (
-			<section class="body">
-				<Content />
-			</section>
-		)}
-	</article>
-</Base>
+<EntryView {...Astro.props} />

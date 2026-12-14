@@ -1,10 +1,13 @@
 ---
-// Any value from an entry, shown as it is: objects as definition lists, lists as lists, web addresses as
-// links (a path on this site is text: it may not exist here). The same for every collection, so it shows what Sveltia saved, not what a page would
-// make of it. The Svelte sites share the same view as packages/shared/Data.svelte.
+// Any value from an entry, shown as it is: objects as definition lists, lists as lists, web
+// addresses as links (a path on this site is text: it may not exist here). The same for every
+// collection, so it shows what Sveltia saved, not what a page would make of it. The Svelte sites
+// share the same view as packages/shared/Data.svelte.
+import { useTranslations } from '../i18n/ui.js';
 
 /** @type {{ value: unknown }} */
 const { value } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
 
 const isLink = typeof value === 'string' && /^https?:\/\/\S+$/.test(value);
 const isDate = value instanceof Date;
@@ -14,11 +17,7 @@ const isObject = typeof value === 'object' && value !== null && !Array.isArray(v
 {value === null || value === undefined || value === '' ? (
 	<span class="empty">—</span>
 ) : typeof value === 'boolean' ? (
-	value ? (
-		'Yes'
-	) : (
-		'No'
-	)
+	t(value ? 'yes' : 'no')
 ) : isDate ? (
 	<time>{/** @type {Date} */ value.toISOString()}</time>
 ) : isLink ? (
@@ -33,7 +32,7 @@ const isObject = typeof value === 'object' && value !== null && !Array.isArray(v
 			))}
 		</ol>
 	) : (
-		<span class="empty">(none)</span>
+		<span class="empty">{t('none')}</span>
 	)
 ) : isObject ? (
 	<dl class="data">

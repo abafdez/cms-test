@@ -75,10 +75,17 @@ header.site {
 	padding-inline: 1rem;
 	font-family: var(--font-ui);
 }
-header.site a:first-child {
+header.site > a:first-child {
 	margin-right: auto;
 	font-weight: 600;
 	color: inherit;
+}
+header.site nav.languages {
+	display: flex;
+	gap: 0.75rem;
+}
+header.site [aria-current] {
+	font-weight: 600;
 }
 main.prose,
 article.prose {

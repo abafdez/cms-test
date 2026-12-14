@@ -1,0 +1,9 @@
+---
+// A showcase collection's page, in Spanish. The view is src/components/CollectionView.astro.
+import CollectionView from '../../../components/CollectionView.astro';
+import { collectionPaths } from '../../../lib/showcase.js';
+
+export const getStaticPaths = () => collectionPaths('es');
+---
+
+<CollectionView {...Astro.props} />

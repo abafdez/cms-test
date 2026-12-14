@@ -1,21 +1,44 @@
 ---
+// Every page's frame. Its language is the page's (Astro.currentLocale, from the URL); the header
+// links to the same page in the other languages when it has them, else to their home page.
 import '@cms-test/shared/site.css';
+import { defaultLocale, locales } from '@cms-test/shared/collections.js';
+import { useTranslations } from '../i18n/ui.js';
+import { localeUrl } from '../lib/showcase.js';
 
-/** @type {{ title?: string }} */
-const { title } = Astro.props;
+/** @type {{ title?: string, translations?: Record<string, string> }} */
+const { title, translations = {} } = Astro.props;
+const locale = Astro.currentLocale ?? defaultLocale;
+const t = useTranslations(locale);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title ? `${title} · ` : ''}Kitchen sink · Astro</title>
+		{Object.entries(translations).map(([l, href]) => (
+			<link rel="alternate" hreflang={l} href={href} />
+		))}
 	</head>
 	<body>
 		<header class="site">
-			<a href="/">Astro</a>
-			<a href="/admin/index.html">CMS</a>
+			<a href={localeUrl(locale)}>Astro</a>
+			<nav class="languages">
+				{locales.map((l) =>
+					l === locale ? (
+						<span aria-current="true" lang={l}>
+							{useTranslations(l)('lang.name')}
+						</span>
+					) : (
+						<a href={translations[l] ?? localeUrl(l)} hreflang={l} lang={l}>
+							{useTranslations(l)('lang.name')}
+						</a>
+					)
+				)}
+			</nav>
+			<a href="/admin/index.html">{t('cms')}</a>
 		</header>
 		<slot />
 	</body>

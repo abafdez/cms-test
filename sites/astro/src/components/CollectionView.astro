@@ -1,0 +1,70 @@
+---
+// A showcase collection in one language: its own page, if it has an index file (docs/index.md,
+// events/_index.toml, the interface strings), then its entries. An entry with no translation in
+// this language links to the default language's page, and says so.
+import { defaultLocale, entryTitle, isIndex, locales } from '@cms-test/shared/collections.js';
+import { render } from 'astro:content';
+import Data from './Data.astro';
+import Base from '../layouts/Base.astro';
+import { collectionText, useTranslations } from '../i18n/ui.js';
+import { entriesOf, entryUrls, localeUrl } from '../lib/showcase.js';
+
+/** @type {{ collection: import('@cms-test/shared/collections.js').ShowcaseCollection, locale: string }} */
+const { collection, locale } = Astro.props;
+const t = useTranslations(locale);
+const { label, description } = collectionText(collection, locale);
+
+const all = await entriesOf(collection);
+const indexEntry = all.find((entry) => isIndex(entry.key));
+const index = indexEntry?.translations[locale] ?? indexEntry?.translations[defaultLocale];
+const Content = index?.entry.rendered ? (await render(index.entry)).Content : null;
+const entries = all
+	.filter((entry) => entry !== indexEntry)
+	.map((entry) => {
+		const shown = entry.translations[locale] ? locale : defaultLocale;
+		return {
+			key: entry.key,
+			title: entryTitle(entry.translations[shown].data, entry.key),
+			url: entryUrls(collection, entry)[shown],
+			fallback: shown !== locale
+		};
+	});
+
+// A translated collection has a page in every language.
+const translations = Object.fromEntries(
+	(collection.i18n ? locales : [defaultLocale]).map((l) => [l, localeUrl(l, `${collection.name}/`)])
+);
+---
+
+<Base title={label} translations={translations}>
+	<main class="prose">
+		<h1>{index ? entryTitle(index.data, index.entry.id) : label}</h1>
+		<p>{description}</p>
+		{index && (
+			<section class="index">
+				<p class="date">{index.entry.id}</p>
+				<Data value={index.data} />
+				{Content && (
+					<section class="body">
+						<Content />
+					</section>
+				)}
+			</section>
+		)}
+		{entries.length > 0 && (
+			<>
+				<h2>{t('entries')}</h2>
+				<ul class="entries">
+					{entries.map((entry) => (
+						<li>
+							<a href={entry.url} hreflang={entry.fallback ? defaultLocale : undefined}>
+								{entry.title}
+							</a>{' '}
+							{entry.fallback && <em>({t('only.default')})</em>} <small>{entry.key}</small>
+						</li>
+					))}
+				</ul>
+			</>
+		)}
+	</main>
+</Base>
