@@ -141,8 +141,8 @@ editing `view_filters` changes one file, and the edited item goes from a flow ma
 
 ## Not tested
 
-- The **local backend with several files**: the browser findings above come from a manual check
-  with Chrome; the editor’s own tests use the test backend.
+- The **local backend with several files** (File System Access, with the symbolic links above):
+  the editor’s end-to-end tests use the test backend, so this still needs a manual check.
 - A **Git backend in a browser** (saving several files in one commit): covered by unit tests with
   mocked backends only.
 - Other locales: the new strings (More, Less) exist in English only.
