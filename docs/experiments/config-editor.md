@@ -44,8 +44,22 @@ With **Work with Local Repository**, Chrome’s File System Access API doesn’t
 all, on Linux and Windows: they aren’t listed, and reading or writing through one fails. So the
 files are reached at their real paths.
 
+## Reorganizing
+
+- **Collections and fields** can be added, removed, duplicated and reordered in the merged view.
+  A new collection goes in the file of the one before it, a copy right after the original.
+- **A collection moves to another file** through a File select, or by dropping it among that
+  file’s collections. Its original text moves with it, comments and flow maps included. Moving
+  `posts` from `config.yml` to `pages.yml` changes those two files and no other; moving it back
+  gives both files’ original text byte for byte. A file with no `collections:` key gets one.
+- **Aliases**: “Edit at the Anchor” opens the collection that holds the anchor, and “Make a
+  Separate Copy” replaces the alias with a copy in that file only. After an edit at the anchor,
+  the places that reuse it show the new value. A collection that holds an anchor can move: the
+  aliases it leaves behind become copies.
+- **Limit**: a divider moved to another file isn’t remembered when the user leaves the section and
+  comes back before saving.
+
 ## Still open
 
-Reorganizing across files (moving a collection to another file, adding and removing collections
-and fields), editing a value through an alias, descriptions in the forms, and showing that an option added
-to the schema appears with no editor change.
+Descriptions in the forms, the editable YAML fallback input, validation shown per option, and
+showing that an option added to the schema appears with no editor change.
