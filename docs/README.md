@@ -27,6 +27,8 @@ is one question, measured in the kitchen sinks, with what we found.
 
 - [Directives in a shared body](experiments/directives.md): one directive syntax for SvelteKit +
   mdsvex and Astro? (Open.)
+- [A configuration editor](experiments/config-editor.md): editing Sveltia’s config inside the CMS,
+  across several files, keeping comments and formatting? (Open.)
 
 ## Writing one
 
