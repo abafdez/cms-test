@@ -75,11 +75,11 @@ that only the editor’s chunk imports, keyed by definition and option, and buil
 schema with it. The forms show the **first sentence** under each option, with **More** for the
 rest, and the Add Option menu shows it beside each name.
 
-| | Before | After |
-| --- | --- | --- |
-| Editor chunk (`chunks/config-editor.js`), raw | 74,062 B | 306,137 B |
-| Editor chunk, gzip | 23,277 B | 57,148 B (+33.9 KiB) |
-| Main bundle, raw | 2,609,475 B | 2,609,499 B (the strings More and Less) |
+|                                               | Before      | After                                   |
+| --------------------------------------------- | ----------- | --------------------------------------- |
+| Editor chunk (`chunks/config-editor.js`), raw | 74,062 B    | 306,137 B                               |
+| Editor chunk, gzip                            | 23,277 B    | 57,148 B (+33.9 KiB)                    |
+| Main bundle, raw                              | 2,609,475 B | 2,609,499 B (the strings More and Less) |
 
 The first try put the module in the main bundle as well: the build lists what a chunk takes from
 the main bundle, and a virtual module looked like a package. Measuring the main bundle after the
@@ -93,7 +93,9 @@ To show that forms follow the schema, one commit on the spike branch adds a bool
 `show_word_count`, with a description to the `EntryCollection` type in `src/lib/types/public.js`,
 and changes nothing else. After `pnpm build`, the option is in a collection’s Add Option menu, with
 its description, and once added it has a Default / true / false select and the description. The
-commit is named as a demonstration, so it can be reverted. It is not a real option.
+commit is named as a demonstration, and the commit after it reverts it: it is not a real option, so
+the branch doesn’t ship it. The history keeps both, so checking out the demonstration commit and
+building shows it again.
 
 ## Validation
 

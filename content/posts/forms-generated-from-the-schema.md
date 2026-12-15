@@ -240,6 +240,8 @@ The commit is named `DEMONSTRATION (revert me)`. After `pnpm build`, which regen
 
 No component, no service, no locale and no test was changed for that. The only thing needed was the type.
 
+The commit right after it reverts it, because the option is fake: the branch doesn't ship it. To see it again, check out the demonstration commit, or revert the revert, and build.
+
 ### What it proves, and what it does not
 
 It proves the chain works end to end for a simple option: the JSDoc, `tsc`, the generator, the schema, `getSchemaInput()`, the form, the description chunk and the validator. The editor does not list options anywhere by hand.

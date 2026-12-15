@@ -96,7 +96,7 @@ The lesson is for anyone running end-to-end tests against a build: **rebuild bef
 
 ### 12. The demonstration is the proof of the bet
 
-One typedef property, `show_word_count`, on `EntryCollection`, with a description. After the build, the option is in the Add Option menu, with its description beside the name. Once added, it has a Default, `true`, `false` select with the description under it. No component, service or locale was changed. That is the whole claim of "easy to update", shown with a one-file change. The commit is marked `DEMONSTRATION (revert me)`, because the option is fake: nothing reads it, and it would otherwise sit in the public types and the published schema.
+One typedef property, `show_word_count`, on `EntryCollection`, with a description. After the build, the option is in the Add Option menu, with its description beside the name. Once added, it has a Default, `true`, `false` select with the description under it. No component, service or locale was changed. That is the whole claim of "easy to update", shown with a one-file change. The commit is marked `DEMONSTRATION (revert me)`, because the option is fake: nothing reads it, and it would otherwise sit in the public types and the published schema. The commit after it reverts it, before the branch was published.
 
 ## What changed from the plan
 
@@ -146,7 +146,7 @@ What was tested: unit tests in the services of the configuration and the build s
 
 Nothing has been proposed to Sveltia. This is an experiment on a branch, and the notes below are a list of what would be needed first.
 
-- **Drop the demonstration.** The `DEMONSTRATION (revert me)` commit adds a fake option to the public types and to the published schema. It must not go anywhere.
+- **Drop the demonstration.** Already done on the branch: the `DEMONSTRATION (revert me)` commit, which adds a fake option to the public types and to the published schema, is reverted by the commit after it. A pull request would leave both out.
 - **Split it.** The work is a single branch of eight commits. Leaving the tests out, it changes 59 files and adds about 3,800 lines. A maintainer would want it in pieces: the multi-file session and provenance; the writer; the locator and listings; saving and the pending config; reorganizing; validation and the fallback; descriptions. Several pieces could stand alone, for instance the writer, which is useful even to the single-file editor.
 - **Replace the copied fixtures.** The tests of this branch use copies of twenty YAML files, about 1,500 lines. That is fine for a spike, and wrong for a library. A small synthetic configuration in three or four files would do.
 - **Run the checks upstream asks for,** including the full coverage threshold, in the languages the project supports, and not only the two used here.
