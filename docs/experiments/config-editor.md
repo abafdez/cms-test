@@ -24,12 +24,15 @@ comments, so it also refused files with aliases.
 
 ## What the spike adds so far
 
-- **Several files as one configuration.** Each part remembers its file. The view is read-only for
-  now.
-- **YAML formatting kept.** Only changed lines differ. All 20 files come back byte for byte, checked by a unit test on copies of the files and by an
-  end-to-end test on the test repository: open the editor, save with no change, and nothing is
-  written.
-- **Aliases** are read-only where they’re used.
+- **Several files as one configuration.** Each part remembers its file, and an edited value is
+  written back to the file it came from.
+- **YAML formatting kept.** Only changed lines differ. All 20 files come back byte for byte, checked
+  by a unit test on copies of the files and by an end-to-end test on the test repository: open the
+  editor, save with no change, and nothing is written. With a change, the end-to-end test edits a
+  collection’s label and adds an option in `showcase/publishing/blog.yml`: that file gets those two
+  lines, the other 19 are untouched.
+- **Only the options a file sets** are shown, and an **Add Option** menu lists the others.
+- **Aliases** are read-only where they’re used. A change at the anchor keeps the alias in place.
 - **Options without a form** are shown as they’re written.
 - **Finding the files.** `config.yml` and `showcase/` are symbolic links in the sites. A commit to
   a link’s path would replace the link with a file, so the editor only reads and writes regular
@@ -43,5 +46,6 @@ files are reached at their real paths.
 
 ## Still open
 
-Editing and reorganizing across files, descriptions in the forms, and showing that an option added
+Reorganizing across files (moving a collection to another file, adding and removing collections
+and fields), editing a value through an alias, descriptions in the forms, and showing that an option added
 to the schema appears with no editor change.
