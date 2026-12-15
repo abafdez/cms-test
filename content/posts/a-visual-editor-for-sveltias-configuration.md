@@ -12,7 +12,7 @@ The six posts are:
 - Writing YAML without losing anything.
 - Forms generated from the schema.
 - Reorganizing across files.
-- What we found.
+- What we found building the configuration editor.
 
 ## The question
 
@@ -120,4 +120,4 @@ Things to try:
 
 ## What to read next
 
-The second post, One configuration in twenty files, explains how the files are loaded, merged, tracked and saved. The third, Writing YAML without losing anything, explains how comments survive. The fourth, Forms generated from the schema, covers the schema, the forms, validation and the descriptions. The fifth, Reorganizing across files, covers moving things around. The sixth, What we found, collects the findings, the limits and what was not tested.
+The second post, One configuration in twenty files, explains how the files are loaded, merged, tracked and saved. The third, Writing YAML without losing anything, explains how comments survive. The fourth, Forms generated from the schema, covers the schema, the forms, validation and the descriptions. The fifth, Reorganizing across files, covers moving things around. The sixth, What we found building the configuration editor, collects the findings, the limits and what was not tested.
