@@ -50,6 +50,46 @@ same files.
 showcase collections and the components both Svelte sites render. Keep it small: a site's own
 idioms stay in the site.
 
+## Which site rendered it
+
+A view the site rendered has to be told apart at a glance from Sveltia's own preview, and one
+kitchen sink from another. Every page marks itself on `<html>`:
+
+```html
+<html data-site="astro" data-render="page"></html>
+```
+
+- **`data-site`**: `sveltekit`, `astro` or `astro-svelte`. Fixed per site.
+- **`data-render`**: how the page was made, as free text. On `main` every page is `page`. A spike
+  that adds another way to render, such as a preview route, gives its routes their own value
+  (`live-preview · server`) and lists it in its experiment doc.
+- **Where it's set**: in Astro, the `render` prop of `Base.astro` (default `page`). In SvelteKit,
+  `src/lib/render.js` maps a route id to its value; `hooks.server.js` writes it into `app.html`'s
+  `%cms-test.render%` placeholder, and the root layout updates it on client-side navigation.
+
+`packages/shared/site.css` draws the marks from these attributes alone, so a route that sets them
+gets all of them, with or without the site's header:
+
+| Site           | Color                    |
+| -------------- | ------------------------ |
+| SvelteKit      | Svelte orange            |
+| Astro          | Astro purple             |
+| Astro + Svelte | purple to orange, a band |
+
+- the header becomes a band in the site's color, with the site's name;
+- a frame in the site's color around the viewport, fixed, so it shows in a scrolled or narrow
+  preview pane;
+- a light tint of the color behind the content;
+- a badge in the top right corner, `<site> · <render>`, read from the attributes. Without
+  `data-render` it says so.
+
+**No frame, no badge, no tint: that's Sveltia's own preview** (or a page that doesn't load
+`site.css`). A spike that adds `CMS.registerPreviewTemplate` sets `data-render` on what it renders,
+if it wants it marked.
+
+In an automated browser, check the attributes rather than a screenshot:
+`document.documentElement.dataset` gives `{ site, render }`.
+
 ## Showcase views
 
 Every showcase collection has two generic pages in each site, with no component written for it:

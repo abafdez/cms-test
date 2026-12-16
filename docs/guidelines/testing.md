@@ -7,6 +7,13 @@ mise run check   # Prettier, svelte-check, astro sync
 mise run build   # builds all three sites: content a site can't read fails here
 ```
 
+## The test card
+
+`content/posts/test-card.md` uses every element a post can have once, in order: headings, lists,
+a table, code, escaped braces, an image, both block types. Open `/posts/test-card/` in each site:
+a missing or garbled element shows there first. To compare the sites without a browser, count the
+elements in each page's HTML (`<table`, `<del`, `<blockquote`…): they should match.
+
 ## A configuration change
 
 1. **Validate against the schema.** Merge the YAML files the way Sveltia does (deep merge, lists
