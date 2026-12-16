@@ -1,12 +1,16 @@
 ---
 import '@cms-test/shared/site.css';
 
-/** @type {{ title?: string }} */
-const { title } = Astro.props;
+/**
+ * `render` names how the page was made, for `<html data-render>` (see "Which site rendered it" in
+ * docs/guidelines/sites.md): "page" unless a route says otherwise.
+ * @type {{ title?: string, render?: string }}
+ */
+const { title, render = 'page' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-site="astro-svelte" data-render={render}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -6,14 +6,18 @@ import { defaultLocale, locales } from '@cms-test/shared/collections.js';
 import { useTranslations } from '../i18n/ui.js';
 import { localeUrl } from '../lib/showcase.js';
 
-/** @type {{ title?: string, translations?: Record<string, string> }} */
-const { title, translations = {} } = Astro.props;
+/**
+ * `render` names how the page was made, for `<html data-render>` (see "Which site rendered it" in
+ * docs/guidelines/sites.md): "page" unless a route says otherwise.
+ * @type {{ title?: string, translations?: Record<string, string>, render?: string }}
+ */
+const { title, translations = {}, render = 'page' } = Astro.props;
 const locale = Astro.currentLocale ?? defaultLocale;
 const t = useTranslations(locale);
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-site="astro" data-render={render}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

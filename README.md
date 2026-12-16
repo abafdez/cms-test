@@ -6,18 +6,18 @@ deployed.
 
 ## What's here
 
-| Path                      | What it is                                                                                            |
-| ------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `content/posts/*.md`      | The posts, shared by every kitchen sink: front matter (`title`, `date`, `blocks`) + markdown          |
-| `content/uploads/`        | Uploads from the CMS, served by every site at `/uploads`                                              |
-| `content/*` (the rest)    | The showcase content: blog, authors, shop, docs, events, recipes, pages, the field gallery            |
-| `cms/config.yml`          | The Sveltia config every site shares: backend, media, the `posts` collection                          |
-| `cms/showcase/`           | The showcase collections, one file each: every Sveltia feature ([docs/showcase.md](docs/showcase.md)) |
-| `docs/`                   | Concepts and experiments ([docs/README.md](docs/README.md))                                           |
-| `packages/shared/`        | What the sites share: the look, YouTube links, the YouTube card, the front matter schema              |
-| `sites/sveltekit-mdsvex/` | SvelteKit 3; mdsvex 1 compiles each post into a Svelte component                                      |
-| `sites/astro/`            | Astro 7 with no UI framework; the posts are a content collection                                      |
-| `sites/astro-svelte/`     | Astro 7 with Svelte components (server-rendered, no client JavaScript)                                |
+| Path                      | What it is                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `content/posts/*.md`      | The posts, shared by every kitchen sink: front matter (`title`, `date`, `blocks`) + markdown; `test-card.md` uses every element once |
+| `content/uploads/`        | Uploads from the CMS, served by every site at `/uploads`                                                                             |
+| `content/*` (the rest)    | The showcase content: blog, authors, shop, docs, events, recipes, pages, the field gallery                                           |
+| `cms/config.yml`          | The Sveltia config every site shares: backend, media, the `posts` collection                                                         |
+| `cms/showcase/`           | The showcase collections, one file each: every Sveltia feature ([docs/showcase.md](docs/showcase.md))                                |
+| `docs/`                   | Concepts and experiments ([docs/README.md](docs/README.md))                                                                          |
+| `packages/shared/`        | What the sites share: the look, YouTube links, the YouTube card, the front matter schema                                             |
+| `sites/sveltekit-mdsvex/` | SvelteKit 3; mdsvex 1 compiles each post into a Svelte component                                                                     |
+| `sites/astro/`            | Astro 7 with no UI framework; the posts are a content collection                                                                     |
+| `sites/astro-svelte/`     | Astro 7 with Svelte components (server-rendered, no client JavaScript)                                                               |
 
 Each site serves Sveltia CMS at `/admin/index.html`, the latest release from unpkg with no code of
 ours. Its `admin/` folder has:

@@ -33,6 +33,9 @@ to stock as possible:
 - **Each framework as its docs show it:** the default project shape, its own idioms (content
   collections in Astro, mdsvex for SvelteKit), no extra libraries unless the spike is about one.
   What the sites share lives in `packages/shared`, and stays small.
+- **Every page says which site rendered it, and how**: `<html data-site data-render>`, drawn by
+  `site.css` as a colored band, frame and badge. A spike's new render path sets its own
+  `data-render`. See "Which site rendered it" in `docs/guidelines/sites.md`.
 - Plain JavaScript with JSDoc types, never TypeScript. pnpm, never npm. Run Node through mise
   (`mise exec -- …` or the `mise run` tasks).
 

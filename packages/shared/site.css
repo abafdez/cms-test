@@ -19,7 +19,7 @@
 
 body {
 	margin: 0;
-	background: var(--surface-1);
+	background: var(--site-tint, var(--surface-1));
 	color: var(--text-1);
 	font: 1.125rem/1.65 var(--font-body);
 }
@@ -66,19 +66,36 @@ h3 {
 	color: var(--text-2);
 }
 
+.prose :where(table) {
+	border-collapse: collapse;
+}
+.prose :where(th, td) {
+	padding: 0.25rem 0.75rem;
+	border: 1px solid var(--border);
+}
+.prose :where(th) {
+	background: var(--surface-2);
+}
+
 /* The page. */
 header.site {
 	display: flex;
 	gap: 1.5rem;
-	max-width: 65ch;
-	margin: 1rem auto 0;
-	padding-inline: 1rem;
+	align-items: baseline;
+	margin: 0;
+	padding: 0.75rem max(1.5rem, (100% - 65ch) / 2);
+	background: var(--site-band, var(--surface-2));
+	color: var(--site-on-band, var(--text-1));
 	font-family: var(--font-ui);
+}
+header.site a {
+	color: inherit;
 }
 header.site > a:first-child {
 	margin-right: auto;
-	font-weight: 600;
-	color: inherit;
+	font-size: 1.25rem;
+	font-weight: 800;
+	text-decoration: none;
 }
 header.site nav.languages {
 	display: flex;
@@ -152,4 +169,66 @@ section.body {
 	margin-top: 2rem;
 	padding-top: 1rem;
 	border-top: 1px solid var(--border);
+}
+
+/*
+ * Which site rendered a page, and how: so a site's page can't be mistaken for Sveltia's own
+ * preview, nor one kitchen sink for another. Every page sets two attributes on <html>:
+ * data-site (sveltekit, astro or astro-svelte) and data-render (free text: "page" on main, a
+ * spike's own label on its routes). The site's color tints the page and draws a frame round the
+ * viewport, and a badge in the top right corner shows both values. A view with none of this is
+ * Sveltia's own preview. See docs/guidelines/sites.md, "Which site rendered it".
+ */
+:root[data-site='sveltekit'] {
+	--site-color: #ff3e00;
+	--site-band: #ff3e00;
+	--site-on-band: #000;
+}
+:root[data-site='astro'] {
+	--site-color: #8d46e7;
+	--site-band: #8d46e7;
+	--site-on-band: #fff;
+}
+:root[data-site='astro-svelte'] {
+	--site-color: #c14b8a;
+	--site-band: linear-gradient(90deg, #8d46e7, #ff3e00);
+	--site-on-band: #fff;
+}
+:root[data-site] {
+	--site-frame: 6px;
+	--site-tint: color-mix(in oklab, var(--site-color) 10%, var(--surface-1));
+}
+:root[data-site] header.site {
+	padding-right: max(1.5rem, (100% - 65ch) / 2, 16rem);
+	text-shadow: 0 1px 2px light-dark(transparent, #0006);
+}
+:root[data-site='astro-svelte'] header.site {
+	text-shadow: 0 1px 2px #0008;
+}
+/* The frame: fixed, so it shows in a scrolled or narrow preview pane too. */
+:root[data-site]::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 2147483646;
+	border: var(--site-frame) solid var(--site-color);
+	border-image: var(--site-band) 1;
+	pointer-events: none;
+}
+:root[data-site]::after {
+	content: attr(data-site) ' · ' attr(data-render);
+	position: fixed;
+	top: calc(var(--site-frame) + 0.5rem);
+	right: calc(var(--site-frame) + 0.5rem);
+	z-index: 2147483647;
+	padding: 0.2rem 0.6rem;
+	border-left: 0.4rem solid var(--site-color);
+	border-radius: 0.25rem;
+	background: #111;
+	color: #fff;
+	font: 600 0.8rem/1.4 var(--font-code);
+	pointer-events: none;
+}
+:root[data-site]:not([data-render])::after {
+	content: attr(data-site) ' · no data-render';
 }
