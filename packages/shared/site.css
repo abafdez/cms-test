@@ -205,6 +205,12 @@ section.body {
 :root[data-site='astro-svelte'] header.site {
 	text-shadow: 0 1px 2px #0008;
 }
+/* Narrow, as in a preview pane: the header's row goes below the badge instead of under it. */
+@media (width < 48rem) {
+	:root[data-site] header.site {
+		padding: 2.75rem 1.5rem 0.75rem;
+	}
+}
 /* The frame: fixed, so it shows in a scrolled or narrow preview pane too. */
 :root[data-site]::before {
 	content: '';
